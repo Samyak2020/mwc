@@ -6,7 +6,7 @@ import { useCallback, useEffect, useId, useMemo, useState } from "react";
 import { Rise } from "@/components/motion/Rise";
 import { Arrow } from "@/components/ui/Arrow";
 import { duration, ease, PHOTO_QUALITY } from "@/lib/motion";
-import { categories, gated, resources, type Category, type Resource } from "./resourcesData";
+import { categories, gated, href, resources, type Category, type Resource } from "./resourcesData";
 import { GatedForm, type Recipient } from "./GatedForm";
 
 // Client Resources, laid out as a document register: one quiet filter row
@@ -22,7 +22,7 @@ function register(r: Resource) {
   return [r.category, r.date, fmt].filter(Boolean) as string[];
 }
 
-function RegisterLine({ r, className = "" }: { r: Resource; className?: string }) {
+export function RegisterLine({ r, className = "" }: { r: Resource; className?: string }) {
   return (
     <p className={`flex flex-wrap items-center gap-x-2 text-sm leading-[1.4] text-fg/55 tabular-nums ${className}`}>
       {register(r).map((part, i) => (
@@ -35,7 +35,7 @@ function RegisterLine({ r, className = "" }: { r: Resource; className?: string }
   );
 }
 
-function Photo({ r, sizes, priority }: { r: Resource; sizes: string; priority?: boolean }) {
+export function Photo({ r, sizes, priority }: { r: Resource; sizes: string; priority?: boolean }) {
   return (
     <div className="relative overflow-hidden rounded-[4px] bg-[#e6e9ee]">
       <Image
@@ -71,7 +71,7 @@ function Trigger({ r, onOpen, className, children }: { r: Resource; onOpen: Open
       </a>
     );
   return (
-    <a href="#" className={className}>
+    <a href={href(r)} className={className}>
       {children}
     </a>
   );
@@ -136,6 +136,10 @@ export function ResourcesPage() {
     } catch {}
   }, []);
   const close = useCallback(() => setGate(null), []);
+  useEffect(() => {
+    const c = new URLSearchParams(window.location.search).get("category");
+    if (c && (categories as readonly string[]).includes(c)) setActive(c as Category);
+  }, []);
 
   const shown = useMemo(() => {
     const q = query.trim().toLowerCase();

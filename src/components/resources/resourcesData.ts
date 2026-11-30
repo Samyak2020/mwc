@@ -24,7 +24,12 @@ export type Resource = {
   size?: string;
   /** the PDF itself, once supplied; the download starts from it */
   file?: string;
+  /** articles: the address of their page under /client-resources */
+  slug?: string;
 };
+
+/** where a resource opens: an article's own page, otherwise its file (placeholder) */
+export const href = (r: Resource) => (r.slug ? `/client-resources/${r.slug}` : "#");
 
 export const resources: Resource[] = [
   {
@@ -50,6 +55,7 @@ export const resources: Resource[] = [
   {
     title:
       "What Does an Owner’s Representative Actually Do on a Utility Project?",
+    slug: "owners-representative-on-a-utility-project",
     summary:
       "The responsibilities of the role, how it differs from construction management and where it can supplement your team.",
     category: "Articles",
@@ -87,6 +93,7 @@ export const resources: Resource[] = [
   },
   {
     title: "What Construction Firms Need to Know Before Entering Utility Work",
+    slug: "construction-firms-entering-utility-work",
     summary:
       "Documentation, utility coordination and scheduling requirements that affect planning and field execution.",
     category: "Articles",
@@ -114,6 +121,7 @@ export const resources: Resource[] = [
   },
   {
     title: "How Project Leaders Keep Construction Teams Aligned",
+    slug: "keeping-construction-teams-aligned",
     summary:
       "Defined responsibilities, regular coordination and documented decisions help teams manage changing field conditions.",
     category: "Articles",
@@ -130,5 +138,15 @@ export const resources: Resource[] = [
     date: "August 12, 2026",
     meta: "PDF · 8 pages",
     image: "/comp4v2/ind-commercial.png",
+  },
+  {
+    title: "How to Read a Project Schedule as an Owner",
+    slug: "reading-a-project-schedule-as-an-owner",
+    summary:
+      "The critical path, the logic behind the dates and the questions that show where a schedule’s risk sits.",
+    category: "Articles",
+    date: "August 5, 2026",
+    meta: "5 min read",
+    image: "/resources/project-controls.jpg",
   },
 ];
