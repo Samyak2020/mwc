@@ -472,7 +472,7 @@ export function StoryRecords({ id, heading, records }: { id: string; heading: st
 /** the record's photograph, or quiet hatching in its place until one is supplied */
 function CardImage({ r }: { r: ProjectRecord }) {
   if (r.image)
-    return <Image src={r.image.src} alt={r.image.alt} fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" />;
+    return <Image src={r.image.src} alt={r.image.alt} fill sizes="(min-width: 1024px) 58vw, 100vw" className="object-cover" />;
   return (
     <div aria-hidden className="absolute inset-0 bg-bg/[0.06]">
       <div className="absolute inset-0 [background-image:repeating-linear-gradient(135deg,rgb(251_252_255/0.07)_0_1px,transparent_1px_14px)]" />
@@ -480,6 +480,8 @@ function CardImage({ r }: { r: ProjectRecord }) {
   );
 }
 
+// Photo-led: the photograph carries the title; the panel beside it leads
+// with the result, then owner, scope and MWC's role, then the links.
 function RecordCard({ r, i, n }: { r: ProjectRecord; i: number; n: number }) {
   const reduce = useReducedMotion();
   // accent blue first when there's more than one, then the primary navy;
@@ -487,13 +489,12 @@ function RecordCard({ r, i, n }: { r: ProjectRecord; i: number; n: number }) {
   const sky = n > 1 && i === 0;
   const facts = r.facts.filter((f) => f.term !== "Result");
   const result = r.facts.find((f) => f.term === "Result");
-  const flip = i % 2 === 1;
   const settle = (delay: number) => ({ duration: duration.slow, ease: ease.out, delay: reduce ? 0 : delay });
 
   return (
     <motion.article
       aria-labelledby={r.id}
-      className={"record-card relative overflow-hidden rounded-[4px] text-bg shadow-[0_8px_24px_-12px_rgb(0_6_17/0.25)] lg:sticky " + (sky ? "bg-sky" : "bg-navy") + (i > 0 ? " lg:mt-[28svh]" : "")}
+      className={"record-card relative overflow-hidden rounded-[4px] bg-navy text-bg shadow-[0_8px_24px_-12px_rgb(0_6_17/0.25)] lg:sticky" + (i > 0 ? " lg:mt-[28svh]" : "")}
       style={{ top: `calc(88px + ${i} * var(--strip))` }}
       initial={reduce ? false : "off"}
       whileInView="on"
@@ -503,59 +504,52 @@ function RecordCard({ r, i, n }: { r: ProjectRecord; i: number; n: number }) {
         on: { clipPath: "inset(0% 0% 0% 0% round 4px)", opacity: 1, transition: { duration: duration.slow * 1.6, ease: ease.out } },
       }}
     >
-      <div className={"grid lg:grid-cols-12 " + (flip ? "lg:[&>*:first-child]:order-2" : "")}>
-        {/* the photograph: full height of the card on desktop */}
-        <div className="relative aspect-[16/10] lg:col-span-5 lg:aspect-auto lg:min-h-full">
+      <div className="grid lg:min-h-[640px] lg:grid-cols-12">
+        {/* the photograph, with the title over a black shade from the foot */}
+        <div className="relative min-h-[420px] lg:col-span-7">
           <CardImage r={r} />
+          <div aria-hidden className="absolute inset-0 bg-[linear-gradient(0deg,rgb(0_0_0/0.85)_0%,rgb(0_0_0/0.5)_40%,rgb(0_0_0/0)_70%)]" />
+          <div className="absolute inset-x-0 bottom-0 p-6 sm:p-10">
+            <h3 id={r.id} className="text-[30px] leading-[1.1] font-semibold tracking-[-0.02em] text-balance lg:text-[44px]">
+              {r.title}
+            </h3>
+          </div>
         </div>
 
         {/* the record */}
         <motion.div
-          className="flex flex-col p-6 sm:p-10 lg:col-span-7"
+          className={"flex flex-col gap-6 p-6 sm:p-10 lg:col-span-5 " + (sky ? "bg-sky" : "bg-navy")}
           variants={{ off: { opacity: 0, y: 16 }, on: { opacity: 1, y: 0, transition: settle(0.35) } }}
         >
-          <p className="text-sm leading-none text-bg/65 tabular-nums">
-            {r.stage}
-            {n > 1 && ` · ${i + 1} of ${n}`}
-          </p>
-          <h3 id={r.id} className="mt-4 text-[28px] leading-[1.12] font-semibold tracking-[-0.02em] text-balance lg:fs-u-40">
-            {r.title}
-          </h3>
-
-          {/* owner, scope and role in a ruled row */}
-          <dl className="mt-8 grid gap-6 border-t border-bg/20 pt-6 sm:grid-cols-[minmax(0,4fr)_minmax(0,5fr)_minmax(0,4fr)] sm:gap-8">
+          <dl className="flex flex-col gap-5">
+            {/* the result first: what the record proves, set largest */}
+            {result && (
+              <div className="flex flex-col gap-2">
+                <dt className="text-sm text-bg/75">{result.term}</dt>
+                <dd className="text-[22px] leading-[1.3] font-semibold tracking-[-0.015em] text-balance lg:text-[26px]">{result.text}</dd>
+              </div>
+            )}
             {facts.map((f) => (
-              <div key={f.term} className="flex flex-col gap-2">
-                <dt className="text-sm text-bg/65">{f.term}</dt>
-                <dd className={"text-base leading-[1.5] " + (sky ? "text-bg" : "text-bg/90")}>{f.text}</dd>
+              <div key={f.term} className="flex flex-col gap-1 border-t border-bg/25 pt-4">
+                <dt className="text-sm text-bg/75">{f.term}</dt>
+                <dd className="text-base leading-[1.5] text-bg">{f.text}</dd>
               </div>
             ))}
           </dl>
 
-          {/* the result: the line the card is for */}
-          {result && (
-            <div className="mt-8 border-t border-bg/20 pt-6">
-              <p className="text-sm text-bg/65">{result.term}</p>
-              <p className="mt-2 text-[22px] leading-[1.3] font-semibold tracking-[-0.015em] text-bg text-balance lg:fs-u-28">{result.text}</p>
-            </div>
-          )}
-
-          <div className="mt-8 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between lg:mt-auto lg:pt-8">
-            <div className="flex flex-col gap-2">
-              <p className="text-sm text-bg/65">Workstreams</p>
-              <ul className="flex flex-wrap gap-x-5 gap-y-1 text-base leading-[1.5]">
-                {r.workstreams.map((w) => (
-                  <li key={w.href}>
-                    <a href={w.href} className="text-bg/90 underline decoration-bg/40 underline-offset-4 transition-[text-decoration-color] duration-[var(--duration-fast)] hover:decoration-bg">
-                      {w.label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
+          <div className="mt-auto flex flex-col gap-5 border-t border-bg/25 pt-6">
+            <ul className="flex flex-wrap gap-x-5 gap-y-1 text-sm leading-[1.5]">
+              {r.workstreams.map((w) => (
+                <li key={w.href}>
+                  <a href={w.href} className="text-bg/90 underline decoration-bg/40 underline-offset-4 transition-[text-decoration-color] duration-[var(--duration-fast)] hover:decoration-bg">
+                    {w.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
             <a
               href={r.link.href}
-              className={"cta btn flex shrink-0 items-center justify-center gap-[9px] self-start px-6 py-4 " + (sky ? "btn-dark bg-navy" : "bg-sky") + " text-base leading-[1.1] font-semibold tracking-[-0.005em] whitespace-nowrap text-bg sm:self-auto"}
+              className={"cta btn inline-flex shrink-0 items-center justify-center gap-[9px] self-start px-6 py-4 " + (sky ? "btn-dark bg-navy" : "bg-sky") + " text-base leading-[1.1] font-semibold tracking-[-0.005em] whitespace-nowrap text-bg"}
             >
               {r.link.label}
               <Arrow />

@@ -8,7 +8,7 @@ import type { ProjectRecord } from "./ProjectSections";
 export const SOLAR_RECORDS: ProjectRecord[] = [
   {
     id: "community-solar-heading",
-    image: { src: "/projects/records/community-solar.jpg", alt: "MWC program staff working through schedules at a conference table" },
+    image: { src: "/projects/records/community-solar.jpg", alt: "Two installers in safety harnesses setting solar panels on a rooftop" },
     band: ["Community Solar","Low-Income Households","Schools","Veterans’ Organizations","Tribal Communities","Permitting by Jurisdiction"],
     stage: "Project Record",
     title: "Community Solar Program",
@@ -31,7 +31,7 @@ export const SOLAR_RECORDS: ProjectRecord[] = [
   },
   {
     id: "pumped-storage-heading",
-    image: { src: "/projects/records/pumped-storage.jpg", alt: "An MWC lead presenting aerial site imagery to a project team" },
+    image: { src: "/projects/records/pumped-storage.jpg", alt: "Aerial view of a hydroelectric powerhouse and transformer deck along a canyon river" },
     band: ["Pumped Storage","Dam Raise and Pipeline","10+ Year Schedule","Federal Partners","Monthly Schedule Updates"],
     stage: "Project Record",
     title: "Pumped Storage Hydropower Program",
