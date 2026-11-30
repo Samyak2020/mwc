@@ -115,7 +115,7 @@ export function ResourcesPage() {
 
       {/* filter row: category tabs on the left, count and search on the right */}
       <div className="z-20 border-b border-fg/10 bg-bg/95 backdrop-blur-sm md:sticky md:top-16 xl:top-[72px]">
-        <div className="shell flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between lg:gap-10">
+        <div className="shell flex flex-col gap-4 xl:flex-row xl:items-end xl:justify-between xl:gap-10">
           <div className="no-scrollbar -mx-4 flex overflow-x-auto overflow-y-hidden px-4 md:mx-0 md:px-0" role="group" aria-label="Filter by category">
             {tabs.map((c) => {
               const on = active === c;
@@ -138,11 +138,11 @@ export function ResourcesPage() {
               );
             })}
           </div>
-          <div className="flex items-center gap-6 pb-3 lg:pb-2.5">
+          <div className="flex items-center justify-between gap-6 pb-3 xl:justify-start xl:pb-2.5">
             <p className="shrink-0 text-sm text-fg/55 tabular-nums" aria-live="polite">
               {shown.length} {shown.length === 1 ? "resource" : "resources"}
             </p>
-            <div className="relative w-full lg:w-[240px]">
+            <div className="relative w-full md:w-[240px]">
               <label htmlFor={searchId} className="sr-only">
                 Search resources
               </label>

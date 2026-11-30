@@ -71,12 +71,12 @@ export function Footer2({ logoV2 = false }: { logoV2?: boolean } = {}) {
 
         <div className="mt-16 flex flex-col gap-6 text-sm opacity-50 lg:mt-u-80 lg:flex-row lg:items-end lg:gap-0">
           <p className="leading-[1.4] lg:w-u-552">
-            [Address] · <a href="tel:+16237386988">(623) 738-6988</a>
+            [Address] · <a className="inline-block py-1 lg:py-0" href="tel:+16237386988">(623) 738-6988</a>
             <br />
-            <a href="mailto:info@mwconsultllc.com">info@mwconsultllc.com</a> · <a href="#">LinkedIn</a>
+            <a className="inline-block py-1 lg:py-0" href="mailto:info@mwconsultllc.com">info@mwconsultllc.com</a> · <a className="inline-block py-1 lg:py-0" href="#">LinkedIn</a>
           </p>
           <p className="lg:w-u-429">
-            <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a>
+            <a className="inline-block py-1 lg:py-0" href="/privacy">Privacy</a> · <a className="inline-block py-1 lg:py-0" href="/terms">Terms</a>
           </p>
           <ul className="leading-[1.4] lg:whitespace-nowrap">
             <li>Service-Disabled Veteran-Owned Small Business (SDVOSB)</li>

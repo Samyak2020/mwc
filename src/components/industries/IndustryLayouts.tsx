@@ -18,7 +18,7 @@ import { duration, ease, scrollSpring } from "@/lib/motion";
 type L = { label: string; href: string };
 
 const textLink =
-  "cta group inline-flex items-center gap-2 text-base leading-[1.3] font-semibold tracking-[-0.005em] underline decoration-transparent underline-offset-4 transition-[text-decoration-color] duration-[var(--duration-base)] hover:decoration-current";
+  "cta group inline-flex min-h-6 items-center gap-2 text-base leading-[1.3] font-semibold tracking-[-0.005em] underline decoration-transparent underline-offset-4 transition-[text-decoration-color] duration-[var(--duration-base)] hover:decoration-current";
 function TextLink({ href, children, className = "" }: { href: string; children: React.ReactNode; className?: string }) {
   return (
     <a href={href} className={`${textLink} ${className}`}>
@@ -657,8 +657,34 @@ export function CaseStack({ cases }: { cases: CasePanel[] }) {
     if (!el) return;
     const cards = [...el.querySelectorAll(":scope > article")] as HTMLElement[];
     const fit = () => {
-      cards.forEach((c) => (c.style.marginBottom = ""));
+      cards.forEach((c) => {
+        c.style.marginBottom = "";
+        c.style.marginTop = "";
+        c.style.position = "";
+        c.style.removeProperty("--pad");
+      });
       if (getComputedStyle(cards[0]).position !== "sticky") return;
+      // a pinned card must fit the screen below its top, or its story and
+      // link sit below the fold: first trim its top and bottom padding (to
+      // no less than 32px); if it still doesn't fit, the cards simply follow on
+      for (const c of cards) {
+        c.style.minHeight = "0px";
+        const over = parseFloat(getComputedStyle(c).top) + c.offsetHeight - window.innerHeight;
+        c.style.minHeight = "";
+        if (over > 0) {
+          const inner = c.querySelector(".shell > div") as HTMLElement | null;
+          const pad = inner ? parseFloat(getComputedStyle(inner).paddingTop) : 0;
+          c.style.setProperty("--pad", `${Math.max(32, pad - over / 2)}px`);
+        }
+      }
+      const tall = cards.some((c) => parseFloat(getComputedStyle(c).top) + c.offsetHeight > window.innerHeight + 1);
+      if (tall) {
+        cards.forEach((c, k) => {
+          c.style.position = "relative";
+          if (k) c.style.marginTop = "0px";
+        });
+        return;
+      }
       let below = -Infinity;
       for (let k = cards.length - 1; k >= 0; k--) {
         const bottom = parseFloat(getComputedStyle(cards[k]).top) + cards[k].offsetHeight;
@@ -722,7 +748,7 @@ function CaseCard({ c, i, ground }: { c: CasePanel; i: number; ground: string })
           <Heading id={c.id} lines={c.heading} className="text-bg lg:fs-u-48" />
           <CaseScene icon={c.icon} ground={ground} tight className="mt-8 aspect-[4/3] w-full lg:hidden" />
           {c.figures && (
-            <dl className="mt-12 flex flex-col gap-10 lg:mt-u-72 lg:gap-u-64">
+            <dl className="mt-12 flex flex-col gap-10 lg:mt-[var(--cs-dl)] lg:gap-[var(--cs-fig)]">
               {c.figures.map((f) => (
                 // one figure per row: the number, then its line beside it
                 <div key={f.text} className="grid grid-cols-[120px_minmax(0,1fr)] items-center gap-4 sm:grid-cols-[150px_minmax(0,1fr)] lg:grid-cols-[calc(var(--u)*176)_minmax(0,1fr)] lg:gap-u-16">
@@ -735,10 +761,10 @@ function CaseCard({ c, i, ground }: { c: CasePanel; i: number; ground: string })
             </dl>
           )}
           {/* a minimum gap, then the story and link sit at the foot of the card */}
-          <div aria-hidden className="h-12 shrink-0 lg:h-u-64" />
-          <div className="mt-auto border-t border-bg/25 pt-10 lg:pt-u-56">
+          <div aria-hidden className="h-12 shrink-0 lg:h-[var(--cs-gap)]" />
+          <div className="mt-auto border-t border-bg/25 pt-10 lg:pt-[var(--cs-story)]">
             <p className="text-lg leading-[1.55] font-medium tracking-[-0.005em] text-bg/90 lg:text-xl">{c.body}</p>
-            <div className="mt-8 lg:mt-u-40">
+            <div className="mt-8 lg:mt-[var(--cs-link)]">
               <TextLink href={c.link.href} className="text-bg">
                 {c.link.label}
               </TextLink>

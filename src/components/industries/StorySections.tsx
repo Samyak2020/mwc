@@ -21,7 +21,7 @@ import type { ProjectRecord } from "./ProjectSections";
 type L = { label: string; href: string };
 
 const link =
-  "cta group inline-flex items-center gap-2 text-base leading-[1.3] font-semibold tracking-[-0.005em] underline decoration-transparent underline-offset-4 transition-[text-decoration-color] duration-[var(--duration-base)] hover:decoration-current";
+  "cta group inline-flex min-h-6 items-center gap-2 text-base leading-[1.3] font-semibold tracking-[-0.005em] underline decoration-transparent underline-offset-4 transition-[text-decoration-color] duration-[var(--duration-base)] hover:decoration-current";
 
 /** the label column and the content columns every section shares */
 const grid = "grid gap-6 lg:grid-cols-12 lg:gap-x-[calc(var(--u)*24)]";
@@ -219,7 +219,7 @@ function RecordResult({ r }: { r: ProjectRecord }) {
             <ul className="flex flex-wrap gap-x-5 gap-y-1 text-base leading-[1.5]">
               {r.workstreams.map((w) => (
                 <li key={w.href}>
-                  <a href={w.href} className="text-fg/85 underline decoration-fg/35 underline-offset-4 hover:decoration-fg">
+                  <a href={w.href} className="inline-block py-0.5 text-fg/85 underline decoration-fg/35 underline-offset-4 hover:decoration-fg">
                     {w.label}
                   </a>
                 </li>
@@ -541,7 +541,7 @@ function RecordCard({ r, i, n }: { r: ProjectRecord; i: number; n: number }) {
             <ul className="flex flex-wrap gap-x-5 gap-y-1 text-sm leading-[1.5]">
               {r.workstreams.map((w) => (
                 <li key={w.href}>
-                  <a href={w.href} className="text-bg/90 underline decoration-bg/40 underline-offset-4 transition-[text-decoration-color] duration-[var(--duration-fast)] hover:decoration-bg">
+                  <a href={w.href} className="inline-block py-0.5 text-bg/90 underline decoration-bg/40 underline-offset-4 transition-[text-decoration-color] duration-[var(--duration-fast)] hover:decoration-bg">
                     {w.label}
                   </a>
                 </li>
@@ -572,8 +572,22 @@ export function StoryRecordList({ id, heading, records }: { id: string; heading?
     if (!el) return;
     const cards = [...el.querySelectorAll(":scope > article")] as HTMLElement[];
     const fit = () => {
-      cards.forEach((c) => (c.style.marginBottom = ""));
+      cards.forEach((c) => {
+        c.style.marginBottom = "";
+        c.style.marginTop = "";
+        c.style.position = "";
+      });
       if (!cards[0] || getComputedStyle(cards[0]).position !== "sticky") return;
+      // on a short screen a pinned card would hide its own foot (the button
+      // and band) below the fold, so the cards simply follow one another
+      const tall = cards.some((c) => parseFloat(getComputedStyle(c).top) + c.offsetHeight > window.innerHeight);
+      if (tall) {
+        cards.forEach((c, k) => {
+          c.style.position = "relative";
+          if (k) c.style.marginTop = "32px";
+        });
+        return;
+      }
       let below = -Infinity;
       for (let k = cards.length - 1; k >= 0; k--) {
         const bottom = parseFloat(getComputedStyle(cards[k]).top) + cards[k].offsetHeight;
@@ -585,7 +599,11 @@ export function StoryRecordList({ id, heading, records }: { id: string; heading?
     fit();
     const ro = new ResizeObserver(fit);
     cards.forEach((c) => ro.observe(c));
-    return () => ro.disconnect();
+    window.addEventListener("resize", fit);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener("resize", fit);
+    };
   }, []);
   return (
     <section data-nav-theme="light" aria-labelledby={id} className="shell pt-24 lg:pt-u-160">

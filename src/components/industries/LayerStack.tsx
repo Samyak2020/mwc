@@ -270,10 +270,14 @@ export function LayerStack({ items, header }: { items: StackItem[]; header?: Rea
         {/* same columns as the heading and intro above, so the detail lines up with the intro text */}
         <div className="grid min-h-0 flex-1 grid-rows-[minmax(0,1fr)] items-center gap-12 lg:grid-cols-[minmax(0,1fr)_calc(var(--u)*640)] lg:gap-u-96">
           {/* the stack and its rail, as large as the cell allows at its own proportions */}
-          <div className="flex h-full min-h-0 w-full items-center [container-type:size]">
+          {/* --lab: room the stop labels need past the rail (numbers only below lg), so they never run into the detail column */}
+          <div className="flex h-full min-h-0 w-full items-center [--lab:36px] [container-type:size] lg:[--lab:max(0px,calc(174px-var(--u)*96))]">
           <div
             className="relative"
-            style={{ aspectRatio: `${vb.w} / ${vb.h}`, width: `min(100cqw, 100cqh * ${(vb.w / vb.h).toFixed(4)})` }}
+            style={{
+              aspectRatio: `${vb.w} / ${vb.h}`,
+              width: `min(100cqw, (100cqw - var(--lab)) / ${((RAIL_X + 18 - vb.x) / vb.w).toFixed(4)}, 100cqh * ${(vb.w / vb.h).toFixed(4)})`,
+            }}
           >
             <svg viewBox={`${vb.x} ${vb.y} ${vb.w} ${vb.h}`} className="block h-full w-full" aria-hidden>
               <defs>

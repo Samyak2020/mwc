@@ -598,10 +598,22 @@ body {
 .case-card {
   --strip: clamp(220px, calc(var(--u) * 304), 320px);
   --pad: calc(var(--u) * 120);
+  /* the gaps inside the card: above the figures, between them, before the
+     story, above its rule's text, above the link */
+  --cs-dl: calc(var(--u) * 72);
+  --cs-fig: calc(var(--u) * 64);
+  --cs-gap: calc(var(--u) * 64);
+  --cs-story: calc(var(--u) * 56);
+  --cs-link: calc(var(--u) * 40);
 }
 @media (max-height: 900px) {
   .case-card {
     --strip: clamp(196px, calc(var(--u) * 252), 272px);
     --pad: calc(var(--u) * 68);
+    --cs-dl: 40px;
+    --cs-fig: 28px;
+    --cs-gap: 32px;
+    --cs-story: 32px;
+    --cs-link: 24px;
   }
 }

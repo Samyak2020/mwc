@@ -167,7 +167,7 @@ function Form() {
 // one solid sheet of ruled rows: the label on the left, the way to reach us on
 // the right, links as plain underlined text
 const link =
-  "text-[15px] font-medium text-bg underline decoration-bg/40 underline-offset-4 transition-[text-decoration-color] duration-[var(--duration-fast)] hover:decoration-bg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-bg";
+  "min-h-6 text-[15px] leading-[1.6] font-medium text-bg underline decoration-bg/40 underline-offset-4 transition-[text-decoration-color] duration-[var(--duration-fast)] hover:decoration-bg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-bg";
 const row = "flex flex-col gap-1 px-6 py-5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6";
 const lead = "text-[17px] leading-[1.3]";
 

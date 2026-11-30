@@ -31,7 +31,7 @@ export type ProjectRecord = {
 };
 
 const textLink =
-  "cta group inline-flex items-center gap-2 text-base leading-[1.3] font-semibold tracking-[-0.005em] underline decoration-transparent underline-offset-4 transition-[text-decoration-color] duration-[var(--duration-base)] hover:decoration-current";
+  "cta group inline-flex min-h-6 items-center gap-2 text-base leading-[1.3] font-semibold tracking-[-0.005em] underline decoration-transparent underline-offset-4 transition-[text-decoration-color] duration-[var(--duration-base)] hover:decoration-current";
 
 // the plant's life read left to right, the ground darkening with it
 const GROUNDS = ["#2089d8", "#0a48a6", "#072871", "#001440"];
