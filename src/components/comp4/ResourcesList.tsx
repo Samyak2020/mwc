@@ -8,6 +8,7 @@ import { Arrow } from "@/components/ui/Arrow";
 const articles = [
   {
     title: "What Does an Owner’s Representative Actually Do on a Utility Project?",
+    href: "/client-resources/owners-representative-on-a-utility-project",
     description:
       "Understand the owner’s representative’s responsibilities, how the role differs from construction management and where it can supplement your internal team.",
     image: "/comp1r/res-1.png",
@@ -15,6 +16,7 @@ const articles = [
   },
   {
     title: "What Construction Firms Need to Know Before Entering Utility Work",
+    href: "/client-resources/construction-firms-entering-utility-work",
     description:
       "Review the documentation, utility coordination and scheduling requirements that affect planning and field execution.",
     image: "/comp1r/res-2.png",
@@ -22,6 +24,7 @@ const articles = [
   },
   {
     title: "How Project Leaders Keep Construction Teams Aligned",
+    href: "/client-resources/keeping-construction-teams-aligned",
     description:
       "See how defined responsibilities, regular coordination and documented decisions help teams manage changing field conditions.",
     image: "/comp1r/res-3.png",
@@ -45,7 +48,7 @@ export function ResourcesList() {
         <RiseEach as="ul" itemAs="li" className="flex flex-col gap-10 sm:gap-5">
           {articles.map((a) => (
             <div key={a.title}>
-              <a href="#" className="group grid gap-5 sm:grid-cols-2 sm:gap-8 lg:gap-u-32">
+              <a href={a.href} className="group grid gap-5 sm:grid-cols-2 sm:gap-8 lg:gap-u-32">
                 <div
                   className="relative overflow-hidden bg-navy"
                   style={{ height: `max(${Math.round(a.h * 0.55)}px, calc(var(--u) * ${a.h}))` }}
@@ -73,6 +76,8 @@ export function ResourcesList() {
           ))}
         </RiseEach>
         <Rise className="mt-7">
+        {/* a plain link like the rest of the site, so the page transition catches it */}
+        {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
         <a
           href="/client-resources"
           className="cta btn inline-flex items-center gap-[9px] btn-dark bg-navy px-6 py-4 text-base leading-[1.1] font-semibold tracking-[-0.005em] text-bg"
