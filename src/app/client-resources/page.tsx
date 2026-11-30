@@ -5,7 +5,7 @@ import { ResourcesPage } from "@/components/resources/Resources";
 
 export const metadata: Metadata = {
   title: "Client Resources | MWC",
-  description: "Brochures, case studies, capability statements, service descriptions, workflows and articles from MWC.",
+  description: "Brochures, case studies, capability statements, workflows and articles from MWC.",
 };
 
 export default function ClientResources() {

@@ -2,11 +2,12 @@
 
 import Image from "next/image";
 import { AnimatePresence, motion } from "motion/react";
-import { useId, useMemo, useState } from "react";
+import { useCallback, useEffect, useId, useMemo, useState } from "react";
 import { Rise } from "@/components/motion/Rise";
 import { Arrow } from "@/components/ui/Arrow";
 import { duration, ease, PHOTO_QUALITY } from "@/lib/motion";
-import { categories, resources, type Category, type Resource } from "./resourcesData";
+import { categories, gated, resources, type Category, type Resource } from "./resourcesData";
+import { GatedForm, type Recipient } from "./GatedForm";
 
 // Client Resources, laid out as a document register: one quiet filter row
 // (category tabs, the count, search) over a lead item and a calm grid. No
@@ -50,10 +51,36 @@ function Photo({ r, sizes, priority }: { r: Resource; sizes: string; priority?: 
   );
 }
 
-/** the lead item: photograph on the left, its title and summary beside it */
-function Lead({ r }: { r: Resource }) {
+type Open = (r: Resource) => void;
+
+/** a gated item opens the form; the rest go straight to the resource */
+function Trigger({ r, onOpen, className, children }: { r: Resource; onOpen: Open; className: string; children: React.ReactNode }) {
+  // a link either way (it holds a heading); the gated one opens the form
+  if (gated(r.category))
+    return (
+      <a
+        href="#"
+        aria-haspopup="dialog"
+        onClick={(e) => {
+          e.preventDefault();
+          onOpen(r);
+        }}
+        className={className}
+      >
+        {children}
+      </a>
+    );
   return (
-    <a href="#" className="group grid gap-8 outline-none lg:grid-cols-12 lg:items-center lg:gap-x-[calc(var(--u)*32)]">
+    <a href="#" className={className}>
+      {children}
+    </a>
+  );
+}
+
+/** the lead item: photograph on the left, its title and summary beside it */
+function Lead({ r, onOpen }: { r: Resource; onOpen: Open }) {
+  return (
+    <Trigger r={r} onOpen={onOpen} className="group grid gap-8 outline-none lg:grid-cols-12 lg:items-center lg:gap-x-[calc(var(--u)*32)]">
       <div className="lg:col-span-7 [&>div]:aspect-[16/10]">
         <Photo r={r} sizes="(min-width: 1024px) 58vw, 100vw" priority />
       </div>
@@ -62,7 +89,7 @@ function Lead({ r }: { r: Resource }) {
         <h2 className="text-[30px] leading-[1.12] font-semibold tracking-[-0.02em] text-balance transition-colors duration-[var(--duration-fast)] group-hover:text-navy group-focus-visible:text-navy lg:fs-u-44">
           {r.title}
         </h2>
-        <p className="max-w-[46ch] text-lg leading-[1.55] text-pretty text-fg/70">{r.summary}</p>
+        <span className="block max-w-[46ch] text-lg leading-[1.55] text-pretty text-fg/70">{r.summary}</span>
         <span className="mt-2 inline-flex w-fit items-center gap-2 text-base font-semibold text-navy">
           <span className="underline decoration-transparent underline-offset-4 transition-[text-decoration-color] duration-[var(--duration-base)] group-hover:decoration-current">
             {r.meta.startsWith("PDF") ? "Download" : "Read"}
@@ -70,13 +97,13 @@ function Lead({ r }: { r: Resource }) {
           <Arrow width={16} />
         </span>
       </div>
-    </a>
+    </Trigger>
   );
 }
 
-function Item({ r }: { r: Resource }) {
+function Item({ r, onOpen }: { r: Resource; onOpen: Open }) {
   return (
-    <a href="#" className="group flex h-full flex-col outline-none">
+    <Trigger r={r} onOpen={onOpen} className="group flex h-full flex-col outline-none">
       <div className="[&>div]:aspect-[3/2]">
         <Photo r={r} sizes="(min-width: 1024px) 30vw, (min-width: 768px) 45vw, 100vw" />
       </div>
@@ -84,8 +111,8 @@ function Item({ r }: { r: Resource }) {
       <h3 className="mt-3 text-xl leading-[1.25] font-semibold tracking-[-0.01em] text-balance transition-colors duration-[var(--duration-fast)] group-hover:text-navy group-focus-visible:text-navy">
         {r.title}
       </h3>
-      <p className="mt-2 line-clamp-2 text-base leading-[1.55] text-pretty text-fg/65">{r.summary}</p>
-    </a>
+      <span className="mt-2 line-clamp-2 block text-base leading-[1.55] text-pretty text-fg/65">{r.summary}</span>
+    </Trigger>
   );
 }
 
@@ -93,6 +120,22 @@ export function ResourcesPage() {
   const searchId = useId();
   const [active, setActive] = useState<Category | null>(null);
   const [query, setQuery] = useState("");
+  const [gate, setGate] = useState<Resource | null>(null);
+  // who filled the form in, kept for this visit so other gated items open straight away
+  const [recipient, setRecipient] = useState<Recipient | null>(null);
+  useEffect(() => {
+    try {
+      const v = sessionStorage.getItem("mwc-resources-recipient");
+      if (v) setRecipient(JSON.parse(v));
+    } catch {}
+  }, []);
+  const send = useCallback((who: Recipient) => {
+    setRecipient(who);
+    try {
+      sessionStorage.setItem("mwc-resources-recipient", JSON.stringify(who));
+    } catch {}
+  }, []);
+  const close = useCallback(() => setGate(null), []);
 
   const shown = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -188,7 +231,7 @@ export function ResourcesPage() {
                 animate={{ opacity: 1, transition: { duration: duration.base, ease: ease.out } }}
                 exit={{ opacity: 0, transition: { duration: duration.fast, ease: ease.in } }}
               >
-                <Lead r={lead} />
+                <Lead r={lead} onOpen={setGate} />
               </motion.div>
             </AnimatePresence>
             {rest.length > 0 && (
@@ -202,7 +245,7 @@ export function ResourcesPage() {
                       animate={{ opacity: 1, transition: { duration: duration.base, ease: ease.out } }}
                       exit={{ opacity: 0, transition: { duration: duration.fast, ease: ease.in } }}
                     >
-                      <Item r={r} />
+                      <Item r={r} onOpen={setGate} />
                     </motion.li>
                   ))}
                 </AnimatePresence>
@@ -211,6 +254,7 @@ export function ResourcesPage() {
           </>
         )}
       </div>
+      <GatedForm r={gate} recipient={recipient} onSend={send} onClose={close} />
     </section>
   );
 }

@@ -5,11 +5,13 @@ export const categories = [
   "Brochure",
   "Case Studies",
   "Capability Statements",
-  "Service Descriptions",
   "Workflows",
   "Articles",
 ] as const;
 export type Category = (typeof categories)[number];
+
+/** brochures and case studies are sent after a short form; the rest open directly */
+export const gated = (c: Category) => c === "Brochure" || c === "Case Studies";
 
 export type Resource = {
   title: string;
@@ -18,11 +20,16 @@ export type Resource = {
   date: string;
   meta: string;
   image: string;
+  /** the download's file size (placeholder until the real PDFs are supplied) */
+  size?: string;
+  /** the PDF itself, once supplied; the download starts from it */
+  file?: string;
 };
 
 export const resources: Resource[] = [
   {
     title: "MWC Company Brochure 2026",
+    size: "4.8 MB",
     summary:
       "Who we are, the industries we serve and how our project leads support capital programs from planning to closeout.",
     category: "Brochure",
@@ -32,6 +39,7 @@ export const resources: Resource[] = [
   },
   {
     title: "Delivering a 230 kV Substation Upgrade on Schedule",
+    size: "1.6 MB",
     summary:
       "How owner’s representation kept a utility substation upgrade on track through outages and design changes.",
     category: "Case Studies",
@@ -59,15 +67,6 @@ export const resources: Resource[] = [
     image: "/resources/capability-power.jpg",
   },
   {
-    title: "Project Controls and Scheduling",
-    summary:
-      "Schedule development, cost forecasting and reporting that give owners a clear view of where a project stands.",
-    category: "Service Descriptions",
-    date: "October 7, 2026",
-    meta: "PDF · 4 pages",
-    image: "/resources/project-controls.jpg",
-  },
-  {
     title: "From Kickoff to Closeout: Our Project Workflow",
     summary:
       "The stages, handoffs and checkpoints we follow on every project, and what owners can expect at each one.",
@@ -78,6 +77,7 @@ export const resources: Resource[] = [
   },
   {
     title: "Restoring a Government Dam’s Spillway Gates",
+    size: "2.1 MB",
     summary:
       "Coordinating contractors, regulators and outage windows on a multi-year federal infrastructure project.",
     category: "Case Studies",
@@ -104,15 +104,6 @@ export const resources: Resource[] = [
     image: "/comp4v2/ind-oil.png",
   },
   {
-    title: "Construction Management and Field Oversight",
-    summary:
-      "Daily site presence, quality and safety oversight, and documented decisions that protect the owner.",
-    category: "Service Descriptions",
-    date: "September 2, 2026",
-    meta: "PDF · 4 pages",
-    image: "/resources/field-oversight.jpg",
-  },
-  {
     title: "Change Order Review Workflow",
     summary:
       "How we review, negotiate and document change orders so scope and cost stay under control.",
@@ -132,6 +123,7 @@ export const resources: Resource[] = [
   },
   {
     title: "Industrial Services Brochure",
+    size: "3.2 MB",
     summary:
       "An overview of our support for industrial and commercial facilities, expansions and shutdowns.",
     category: "Brochure",
