@@ -494,8 +494,10 @@ function RecordCard({ r, i, n }: { r: ProjectRecord; i: number; n: number }) {
   return (
     <motion.article
       aria-labelledby={r.id}
-      className={"record-card relative overflow-hidden rounded-[4px] bg-navy text-bg shadow-[0_8px_24px_-12px_rgb(0_6_17/0.25)] lg:sticky" + (i > 0 ? " lg:mt-[28svh]" : "")}
-      style={{ top: `calc(88px + ${i} * var(--strip))` }}
+      className={"record-card relative overflow-hidden rounded-[4px] bg-navy text-bg shadow-[0_8px_24px_-12px_rgb(0_6_17/0.25)] lg:sticky lg:top-[var(--pin)]" + (i > 0 ? " lg:mt-[28svh]" : "")}
+      // the pin offset only on desktop: with a plain top the relative card
+      // would sit lower than its place and run over the section after it
+      style={{ ["--pin" as string]: `calc(88px + ${i} * var(--strip))` }}
       initial={reduce ? false : "off"}
       whileInView="on"
       viewport={{ once: true, amount: 0.2 }}
@@ -576,6 +578,7 @@ export function StoryRecordList({ id, heading, records }: { id: string; heading?
         c.style.marginBottom = "";
         c.style.marginTop = "";
         c.style.position = "";
+        c.style.top = "";
       });
       if (!cards[0] || getComputedStyle(cards[0]).position !== "sticky") return;
       // on a short screen a pinned card would hide its own foot (the button
@@ -584,6 +587,7 @@ export function StoryRecordList({ id, heading, records }: { id: string; heading?
       if (tall) {
         cards.forEach((c, k) => {
           c.style.position = "relative";
+          c.style.top = "auto";
           if (k) c.style.marginTop = "32px";
         });
         return;

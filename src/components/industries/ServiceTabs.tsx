@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { useId, useState } from "react";
+import { useId, useRef, useState } from "react";
 import { Arrow } from "@/components/ui/Arrow";
 import { duration, ease } from "@/lib/motion";
 
@@ -12,6 +12,8 @@ type Group = {
 
 // Services, after a tabbed reference: the categories listed on the left with a
 // dot marking the open one; choosing one swaps the services shown beside it.
+// On phones the categories become a row of pill tabs that swipes sideways,
+// right above the list they change, with the footer link after the list.
 export function ServiceTabs({
   groups,
   footer,
@@ -26,14 +28,23 @@ export function ServiceTabs({
   const reduce = useReducedMotion();
   const uid = useId();
   const g = groups[open];
+  const bar = useRef<HTMLDivElement>(null);
+  const choose = (i: number, el: HTMLElement) => {
+    setOpen(i);
+    // on phones, bring a part-hidden pill fully into the row
+    const row = bar.current;
+    if (row && row.scrollWidth > row.clientWidth) {
+      el.scrollIntoView({ inline: "nearest", block: "nearest", behavior: reduce ? "auto" : "smooth" });
+    }
+  };
 
   return (
     <div className="grid gap-10 lg:grid-cols-[calc(var(--u)*300)_minmax(0,1fr)] lg:gap-u-96">
-      <div className="flex flex-col gap-8 lg:gap-u-48">
+      <div className="contents lg:flex lg:flex-col lg:gap-u-48">
         <div
+          ref={bar}
           role="tablist"
-          aria-orientation="vertical"
-          className="flex flex-wrap gap-x-6 gap-y-3 lg:flex-col lg:gap-4"
+          className="no-scrollbar -mx-4 -mb-4 flex snap-x gap-2 overflow-x-auto px-4 pb-1 [scroll-padding-inline:16px] md:mx-0 md:px-0 lg:mb-0 lg:snap-none lg:flex-col lg:gap-4 lg:overflow-visible lg:pb-0"
         >
           {groups.map((x, i) => {
             const on = i === open;
@@ -44,12 +55,14 @@ export function ServiceTabs({
                 role="tab"
                 aria-selected={on}
                 aria-controls={`${uid}-panel`}
-                onClick={() => setOpen(i)}
-                className={`group flex items-center gap-3 text-left text-lg leading-[1.2] transition-colors duration-[var(--duration-base)] ${on ? "text-fg" : "text-fg/45 hover:text-fg/75"}`}
+                onClick={(e) => choose(i, e.currentTarget)}
+                className={`group flex h-10 shrink-0 snap-start items-center gap-3 rounded-full border px-4 text-left text-[15px] leading-[1.2] whitespace-nowrap transition-colors duration-[var(--duration-base)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy lg:h-auto lg:rounded-none lg:border-0 lg:bg-transparent lg:px-0 lg:text-lg lg:whitespace-normal ${
+                  on ? "border-navy bg-navy text-bg lg:text-fg" : "border-fg/20 text-fg/80 hover:border-fg/40 lg:text-fg/45 lg:hover:text-fg/75"
+                }`}
               >
                 <span
                   aria-hidden
-                  className={`grid size-[14px] shrink-0 place-items-center rounded-full border transition-colors duration-[var(--duration-base)] ${on ? "border-fg" : "border-fg/30 group-hover:border-fg/55"}`}
+                  className={`hidden size-[14px] shrink-0 place-items-center rounded-full border transition-colors lg:grid duration-[var(--duration-base)] ${on ? "border-fg" : "border-fg/30 group-hover:border-fg/55"}`}
                 >
                   <span
                     className={`size-[6px] rounded-full bg-fg transition-transform duration-[var(--duration-base)] ${on ? "scale-100" : "scale-0"}`}
@@ -60,7 +73,7 @@ export function ServiceTabs({
             );
           })}
         </div>
-        {footer && <div>{footer}</div>}
+        {footer && <div className="order-last lg:order-none">{footer}</div>}
       </div>
 
       <div
@@ -86,8 +99,13 @@ export function ServiceTabs({
                   href={it.href}
                   className={`cta group grid gap-3 py-7 lg:items-baseline lg:gap-u-56 lg:py-u-32 ${it.text ? "lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)_auto]" : "grid-cols-[minmax(0,1fr)_auto] items-baseline"}`}
                 >
-                  <span className="text-xl leading-[1.25] font-semibold tracking-[-0.01em] transition-colors duration-[var(--duration-base)] group-hover:text-navy">
+                  <span className="flex items-baseline justify-between gap-4 text-xl leading-[1.25] font-semibold tracking-[-0.01em] transition-colors duration-[var(--duration-base)] group-hover:text-navy">
                     {it.lead}
+                    {it.text && (
+                      <span aria-hidden className="shrink-0 text-fg/60 lg:hidden">
+                        <Arrow width={18} />
+                      </span>
+                    )}
                   </span>
                   {it.text && (
                     <span className="max-w-[520px] text-base leading-[1.55] text-fg/70">

@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
-import { useId, useRef } from "react";
+import { useId, useLayoutEffect, useRef, useState } from "react";
 import { Scene, type Shape, type Tone } from "@/components/nav/iso";
 import { duration, ease, industryHero } from "@/lib/motion";
 
@@ -101,11 +101,22 @@ function stroke(sh: Shape) {
 const VB = { w: 1600, h: 900 };
 /** where the site stands on the sheet, and how big */
 const AT = { x: 1180, y: 660, scale: 2 };
+/** on phones: a window round the site itself, shown whole at the foot of the
+ * hero, centred, rather than the full sheet sliced to the screen's height */
+const PHONE = { x: AT.x - 420, y: 240, w: 840, h: 690 };
 
 export function MinimalScene({ data, className = "" }: { data: SceneData; className?: string }) {
   const reduce = useReducedMotion();
   const ref = useRef<HTMLDivElement>(null);
   const uid = useId().replace(/:/g, "");
+  const [phone, setPhone] = useState(false);
+  useLayoutEffect(() => {
+    const q = window.matchMedia("(max-width: 767px)");
+    const on = () => setPhone(q.matches);
+    on();
+    q.addEventListener("change", on);
+    return () => q.removeEventListener("change", on);
+  }, []);
   const { marks, shapes, far, near, rotors, motion: mo } = data;
   const solid = (sh: Shape, i: number) => {
     const st = stroke(sh);
@@ -152,8 +163,16 @@ export function MinimalScene({ data, className = "" }: { data: SceneData; classN
   const mask = `ms${uid}-mask`;
 
   return (
-    <div ref={ref} className={className}>
-      <svg viewBox={`0 0 ${VB.w} ${VB.h}`} preserveAspectRatio="xMaxYMax slice" className="block h-full w-full" aria-hidden>
+    <div ref={ref} className={`relative ${className}`}>
+      <svg
+        viewBox={phone ? `${PHONE.x} ${PHONE.y} ${PHONE.w} ${PHONE.h}` : `0 0 ${VB.w} ${VB.h}`}
+        preserveAspectRatio={phone ? "xMidYMax meet" : "xMaxYMax slice"}
+        // phones: full width, no taller than its proportion or 44% of the
+        // screen, sitting on the band at the foot of the hero
+        className={phone ? "absolute inset-x-0 bottom-8 block w-full" : "block h-full w-full"}
+        style={phone ? { height: `min(${((PHONE.h / PHONE.w) * 100).toFixed(2)}vw, 44svh)` } : undefined}
+        aria-hidden
+      >
         <defs>
           <radialGradient id={fade} cx={AT.x} cy={AT.y - 60} r="760" gradientUnits="userSpaceOnUse" gradientTransform={`translate(${AT.x} ${AT.y - 60}) scale(1 0.52) translate(${-AT.x} ${-(AT.y - 60)})`}>
             <stop offset="0" stopColor="#fff" stopOpacity="1" />

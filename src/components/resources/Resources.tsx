@@ -114,7 +114,7 @@ export function ResourcesPage() {
       </div>
 
       {/* filter row: category tabs on the left, count and search on the right */}
-      <div className="z-20 border-b border-fg/10 bg-bg/95 backdrop-blur-sm md:sticky md:top-16 xl:top-[72px]">
+      <div className="sticky top-16 z-20 border-b border-fg/10 bg-bg/95 backdrop-blur-sm xl:top-[72px]">
         <div className="shell flex flex-col gap-4 xl:flex-row xl:items-end xl:justify-between xl:gap-10">
           <div className="no-scrollbar -mx-4 flex overflow-x-auto overflow-y-hidden px-4 md:mx-0 md:px-0" role="group" aria-label="Filter by category">
             {tabs.map((c) => {

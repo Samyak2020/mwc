@@ -661,6 +661,7 @@ export function CaseStack({ cases }: { cases: CasePanel[] }) {
         c.style.marginBottom = "";
         c.style.marginTop = "";
         c.style.position = "";
+        c.style.top = "";
         c.style.removeProperty("--pad");
       });
       if (getComputedStyle(cards[0]).position !== "sticky") return;
@@ -681,6 +682,7 @@ export function CaseStack({ cases }: { cases: CasePanel[] }) {
       if (tall) {
         cards.forEach((c, k) => {
           c.style.position = "relative";
+          c.style.top = "auto";
           if (k) c.style.marginTop = "0px";
         });
         return;
@@ -732,9 +734,10 @@ function CaseCard({ c, i, ground }: { c: CasePanel; i: number; ground: string })
       // each card fills the screen: on phones the screen under the nav, pinned
       // on desktop the screen left below the title strips above it. Later
       // cards wait half a screen of scroll, so the one before holds full-screen.
-      className={`case-card relative flex min-h-[calc(100svh-64px)] flex-col text-bg lg:sticky lg:min-h-[var(--fill)] ${i > 0 ? "lg:mt-[50svh]" : ""}`}
+      className={`case-card relative flex min-h-[calc(100svh-64px)] flex-col text-bg lg:sticky lg:top-[var(--pin)] lg:min-h-[var(--fill)] ${i > 0 ? "lg:mt-[50svh]" : ""}`}
+      // the pin offset only on desktop (see the record cards)
       style={{
-        top: `calc(72px + ${i} * var(--strip))`,
+        ["--pin" as string]: `calc(72px + ${i} * var(--strip))`,
         ["--fill" as string]: `calc(100svh - 72px - ${i} * var(--strip))`,
       }}
     >
