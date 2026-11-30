@@ -20,6 +20,7 @@ export default function MicrogridsPage() {
       <SiteNav v2 />
       <main>
         <StoryHero
+          image={{ src: "/resources/capability-power.jpg", alt: "MWC field work at a power facility" }}
           title={["Microgrid Project Management","for Critical Facilities"]}
           band={["Microgrids","Critical Facilities","Switchgear Tie-Ins","Backup Generation","Utility Coordination"]}
         />

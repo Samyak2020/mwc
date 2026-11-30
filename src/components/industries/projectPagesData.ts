@@ -8,6 +8,8 @@ import type { ProjectRecord } from "./ProjectSections";
 export const SOLAR_RECORDS: ProjectRecord[] = [
   {
     id: "community-solar-heading",
+    image: { src: "/projects/records/community-solar.jpg", alt: "MWC program staff working through schedules at a conference table" },
+    band: ["Community Solar","Low-Income Households","Schools","Veterans’ Organizations","Tribal Communities","Permitting by Jurisdiction"],
     stage: "Project Record",
     title: "Community Solar Program",
     icon: "batteries",
@@ -29,6 +31,8 @@ export const SOLAR_RECORDS: ProjectRecord[] = [
   },
   {
     id: "pumped-storage-heading",
+    image: { src: "/projects/records/pumped-storage.jpg", alt: "An MWC lead presenting aerial site imagery to a project team" },
+    band: ["Pumped Storage","Dam Raise and Pipeline","10+ Year Schedule","Federal Partners","Monthly Schedule Updates"],
     stage: "Project Record",
     title: "Pumped Storage Hydropower Program",
     icon: "water",
@@ -49,6 +53,8 @@ export const SOLAR_RECORDS: ProjectRecord[] = [
 export const TD_RECORDS: ProjectRecord[] = [
   {
     id: "service-coordination-heading",
+    image: { src: "/projects/records/service-coordination.jpg", alt: "Two MWC leads talking through a project" },
+    band: ["Service Coordination","35,000 Meters a Year","Senior Coordination","Training and Quality Review","Requests in 6 to 8 Weeks"],
     stage: "Project Record",
     title: "Service Coordination During a Construction Boom",
     icon: "service",
@@ -78,6 +84,8 @@ export const TD_RECORDS: ProjectRecord[] = [
 export const EV_RECORDS: ProjectRecord[] = [
   {
     id: "charging-programs-heading",
+    image: { src: "/projects/records/charging-programs.jpg", alt: "MWC leads planning a program at a board of sticky notes" },
+    band: ["Level 2 Charging","Direct Current Fast Charging","Residential Battery Storage","Distributed Energy","Long-Range Forecast"],
     stage: "Project Record",
     title: "Utility Charging and Distributed Energy Programs",
     icon: "pylon",
@@ -106,6 +114,8 @@ export const EV_RECORDS: ProjectRecord[] = [
 export const MICROGRID_RECORDS: ProjectRecord[] = [
   {
     id: "critical-microgrid-heading",
+    image: { src: "/projects/records/critical-microgrid.jpg", alt: "An MWC lead briefing a project team" },
+    band: ["Dual-Feed Microgrid","New Switchgear","Backup Generation","Wastewater Treatment","Critical Infrastructure"],
     stage: "Project Record",
     title: "Critical Infrastructure Microgrid",
     icon: "batteries",

@@ -459,71 +459,144 @@ export function StoryRecords({ id, heading, records }: { id: string; heading: st
   );
 }
 
-/* ------------------------------------------- records, one or two in place */
+/* ------------------------------------------- records, one or two as cards */
 
 // For project pages with one or two records and no stages to walk through:
-// the same pieces as the Power Generation timeline, held still. Each record
-// gets its own ruled line across the screen with its stop and label ("Project
-// Record") above; as it comes into view the line turns blue up to the stop,
-// the stop fills, the line drops down the record's left edge and the record
-// rises in: the timeline's beats, once, without pinning the page.
-function RecordInPlace({ r, i, n }: { r: ProjectRecord; i: number; n: number }) {
+// each record is its own navy card (the site's dark panel, as the safety band
+// and footer), not a stop on a timeline. The photograph runs the full height
+// of one side, alternating from card to card; the facts sit in a ruled row;
+// the result is the one line in accent blue. The card opens out from a
+// slightly inset frame as it reaches the screen (as the Government case
+// panels expand) and its contents settle in after it.
+
+/** the record's photograph, or quiet hatching in its place until one is supplied */
+function CardImage({ r }: { r: ProjectRecord }) {
+  if (r.image)
+    return <Image src={r.image.src} alt={r.image.alt} fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" />;
+  return (
+    <div aria-hidden className="absolute inset-0 bg-bg/[0.06]">
+      <div className="absolute inset-0 [background-image:repeating-linear-gradient(135deg,rgb(251_252_255/0.07)_0_1px,transparent_1px_14px)]" />
+    </div>
+  );
+}
+
+function RecordCard({ r, i, n }: { r: ProjectRecord; i: number; n: number }) {
   const reduce = useReducedMotion();
-  const t = (delay: number) => ({ duration: duration.slow, ease: ease.out, delay: reduce ? 0 : delay });
+  // accent blue first when there's more than one, then the primary navy;
+  // a single record is navy
+  const sky = n > 1 && i === 0;
+  const facts = r.facts.filter((f) => f.term !== "Result");
+  const result = r.facts.find((f) => f.term === "Result");
+  const flip = i % 2 === 1;
+  const settle = (delay: number) => ({ duration: duration.slow, ease: ease.out, delay: reduce ? 0 : delay });
+
   return (
     <motion.article
       aria-labelledby={r.id}
-      className="relative"
+      className={"record-card relative overflow-hidden rounded-[4px] text-bg shadow-[0_8px_24px_-12px_rgb(0_6_17/0.25)] lg:sticky " + (sky ? "bg-sky" : "bg-navy") + (i > 0 ? " lg:mt-[28svh]" : "")}
+      style={{ top: `calc(88px + ${i} * var(--strip))` }}
       initial={reduce ? false : "off"}
       whileInView="on"
-      viewport={{ once: true, amount: 0.12 }}
+      viewport={{ once: true, amount: 0.2 }}
+      variants={{
+        off: { clipPath: "inset(6% 4% 6% 4% round 4px)", opacity: 0.6 },
+        on: { clipPath: "inset(0% 0% 0% 0% round 4px)", opacity: 1, transition: { duration: duration.slow * 1.6, ease: ease.out } },
+      }}
     >
-      {/* the rail across the screen: grey with ruled ticks, blue up to the stop */}
-      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-[32px] hidden lg:block">
-        <span className="absolute inset-x-0 top-0 h-px bg-fg/20" />
-        <span className="absolute inset-x-0 top-0 h-[10px] [background-image:repeating-linear-gradient(to_right,rgb(0_6_17/0.18)_0_1px,transparent_1px_16px),repeating-linear-gradient(to_right,rgb(0_6_17/0.18)_0_1px,transparent_1px_64px)] [background-size:100%_5px,100%_10px] [background-repeat:no-repeat]" />
-        <motion.span
-          className="absolute top-0 left-0 h-px w-[calc(var(--u)*32+max(0px,(100vw-1440px)/2))] origin-left bg-sky"
-          variants={{ off: { scaleX: 0 }, on: { scaleX: 1, transition: t(0) } }}
-        />
-      </div>
-      <div className="shell relative">
-        {/* the stop's label above the rail */}
-        <div className="flex h-[32px] items-start gap-3 border-t border-sky/50 pt-3 lg:border-t-0 lg:pt-0">
-          {n > 1 && <span className="bg-sky px-2 py-1 text-xs leading-none font-semibold text-bg tabular-nums">{`${i + 1}/${n}`}</span>}
-          <span className="pt-[3px] text-sm leading-none font-semibold tracking-[0.04em] uppercase">{r.stage}</span>
+      <div className={"grid lg:grid-cols-12 " + (flip ? "lg:[&>*:first-child]:order-2" : "")}>
+        {/* the photograph: full height of the card on desktop */}
+        <div className="relative aspect-[16/10] lg:col-span-5 lg:aspect-auto lg:min-h-full">
+          <CardImage r={r} />
         </div>
-        <motion.span
-          aria-hidden
-          className="absolute top-[27px] left-[calc(var(--u)*32-5px)] hidden size-[11px] rounded-full border lg:block"
-          variants={{ off: { backgroundColor: "rgb(251 252 255)", borderColor: "rgb(0 6 17 / 0.35)" }, on: { backgroundColor: "#2089d8", borderColor: "#2089d8", transition: t(0.45) } }}
-        />
-        <div className="relative mt-8 lg:mt-[min(calc(var(--u)*48),4.4vh)] lg:pl-[calc(var(--u)*40)]">
-          <motion.span
-            aria-hidden
-            className="absolute top-[calc(-1*min(calc(var(--u)*48),4.4vh))] bottom-0 left-0 hidden w-px origin-top bg-sky lg:block"
-            variants={{ off: { scaleY: 0 }, on: { scaleY: 1, transition: { ...t(0.6), duration: duration.slow * 1.4 } } }}
-          />
-          {/* three columns: title and facts, the photograph, the result */}
-          <motion.div
-            className="flex flex-col gap-8 lg:flex-row lg:items-start lg:gap-[calc(var(--u)*56)]"
-            variants={{ off: { opacity: 0, x: 40 }, on: { opacity: 1, x: 0, transition: { ...t(0.5), duration: duration.slow * 1.4 } } }}
-          >
-            <RecordHead r={r} />
-            <RecordImage r={r} />
-            <RecordResult r={r} />
-          </motion.div>
-        </div>
+
+        {/* the record */}
+        <motion.div
+          className="flex flex-col p-6 sm:p-10 lg:col-span-7"
+          variants={{ off: { opacity: 0, y: 16 }, on: { opacity: 1, y: 0, transition: settle(0.35) } }}
+        >
+          <p className="text-sm leading-none text-bg/65 tabular-nums">
+            {r.stage}
+            {n > 1 && ` · ${i + 1} of ${n}`}
+          </p>
+          <h3 id={r.id} className="mt-4 text-[28px] leading-[1.12] font-semibold tracking-[-0.02em] text-balance lg:fs-u-40">
+            {r.title}
+          </h3>
+
+          {/* owner, scope and role in a ruled row */}
+          <dl className="mt-8 grid gap-6 border-t border-bg/20 pt-6 sm:grid-cols-[minmax(0,4fr)_minmax(0,5fr)_minmax(0,4fr)] sm:gap-8">
+            {facts.map((f) => (
+              <div key={f.term} className="flex flex-col gap-2">
+                <dt className="text-sm text-bg/65">{f.term}</dt>
+                <dd className={"text-base leading-[1.5] " + (sky ? "text-bg" : "text-bg/90")}>{f.text}</dd>
+              </div>
+            ))}
+          </dl>
+
+          {/* the result: the line the card is for */}
+          {result && (
+            <div className="mt-8 border-t border-bg/20 pt-6">
+              <p className="text-sm text-bg/65">{result.term}</p>
+              <p className="mt-2 text-[22px] leading-[1.3] font-semibold tracking-[-0.015em] text-bg text-balance lg:fs-u-28">{result.text}</p>
+            </div>
+          )}
+
+          <div className="mt-8 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between lg:mt-auto lg:pt-8">
+            <div className="flex flex-col gap-2">
+              <p className="text-sm text-bg/65">Workstreams</p>
+              <ul className="flex flex-wrap gap-x-5 gap-y-1 text-base leading-[1.5]">
+                {r.workstreams.map((w) => (
+                  <li key={w.href}>
+                    <a href={w.href} className="text-bg/90 underline decoration-bg/40 underline-offset-4 transition-[text-decoration-color] duration-[var(--duration-fast)] hover:decoration-bg">
+                      {w.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <a
+              href={r.link.href}
+              className={"cta btn flex shrink-0 items-center justify-center gap-[9px] self-start px-6 py-4 " + (sky ? "btn-dark bg-navy" : "bg-sky") + " text-base leading-[1.1] font-semibold tracking-[-0.005em] whitespace-nowrap text-bg sm:self-auto"}
+            >
+              {r.link.label}
+              <Arrow />
+            </a>
+          </div>
+        </motion.div>
       </div>
+      {r.band && <Band phrases={r.band} className={"h-8 " + (sky ? "bg-navy!" : "")} />}
     </motion.article>
   );
 }
 
 export function StoryRecordList({ id, heading, records }: { id: string; heading?: string[]; records: ProjectRecord[] }) {
+  const list = useRef<HTMLDivElement>(null);
+  // a pinned card lets go when the list ends below it; if a later card is
+  // taller than the screen left under the earlier strips, a bottom margin on
+  // each earlier card makes it let go no sooner than the cards after
+  useLayoutEffect(() => {
+    const el = list.current;
+    if (!el) return;
+    const cards = [...el.querySelectorAll(":scope > article")] as HTMLElement[];
+    const fit = () => {
+      cards.forEach((c) => (c.style.marginBottom = ""));
+      if (!cards[0] || getComputedStyle(cards[0]).position !== "sticky") return;
+      let below = -Infinity;
+      for (let k = cards.length - 1; k >= 0; k--) {
+        const bottom = parseFloat(getComputedStyle(cards[k]).top) + cards[k].offsetHeight;
+        const gap = Math.max(0, below - bottom);
+        cards[k].style.marginBottom = gap ? `${gap}px` : "";
+        below = bottom + gap;
+      }
+    };
+    fit();
+    const ro = new ResizeObserver(fit);
+    cards.forEach((c) => ro.observe(c));
+    return () => ro.disconnect();
+  }, []);
   return (
-    <section data-nav-theme="light" aria-labelledby={id} className="pt-24 lg:pt-u-160">
+    <section data-nav-theme="light" aria-labelledby={id} className="shell pt-24 lg:pt-u-160">
       {heading ? (
-        <div className="shell mb-12 lg:mb-u-72">
+        <div className="mb-12 lg:mb-u-72">
           <RevealHeading id={id} className="display text-[36px] text-fg sm:text-[48px] lg:fs-u-48">
             {heading.map((l) => (
               <Line key={l} className="block">
@@ -537,9 +610,11 @@ export function StoryRecordList({ id, heading, records }: { id: string; heading?
           {records.map((r) => `${r.stage}: ${r.title}`).join("; ")}
         </h2>
       )}
-      <div className="flex flex-col gap-20 lg:gap-u-160">
+      {/* on desktop each card pins and the next slides up over it, leaving
+          the one before's count and title showing (as on Government) */}
+      <div ref={list} className="flex flex-col gap-8 [--strip:104px] lg:gap-0">
         {records.map((r, i) => (
-          <RecordInPlace key={r.id} r={r} i={i} n={records.length} />
+          <RecordCard key={r.id} r={r} i={i} n={records.length} />
         ))}
       </div>
     </section>

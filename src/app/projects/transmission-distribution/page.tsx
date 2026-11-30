@@ -20,6 +20,7 @@ export default function TransmissionDistributionPage() {
       <SiteNav v2 />
       <main>
         <StoryHero
+          image={{ src: "/projects/heroes/transmission.jpg", alt: "An MWC field lead at an instrument rack" }}
           title={["Transmission, Distribution and","Substation Project Management"]}
           band={["Transmission","Distribution","Substations","Service Coordination","Field Verification"]}
         />

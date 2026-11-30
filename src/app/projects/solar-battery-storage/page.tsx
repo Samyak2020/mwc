@@ -20,6 +20,7 @@ export default function SolarBatteryStoragePage() {
       <SiteNav v2 />
       <main>
         <StoryHero
+          image={{ src: "/projects/heroes/solar.jpg", alt: "Two MWC field leads on site at a power plant" }}
           title={["Solar Construction Management","and BESS Construction"]}
           band={["Solar Construction","Battery Energy Storage","Notice to Proceed","Interconnection","Commercial Operation"]}
         />

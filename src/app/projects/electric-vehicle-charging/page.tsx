@@ -20,6 +20,7 @@ export default function ElectricVehicleChargingPage() {
       <SiteNav v2 />
       <main>
         <StoryHero
+          image={{ src: "/projects/heroes/ev.jpg", alt: "The MWC program team meeting around a table" }}
           title={["Electric Vehicle Charging and","Demand-Side Management","Program Delivery"]}
           band={["Electric Vehicle Charging","Demand-Side Management","Program Delivery","Permitting","Field Verification"]}
         />

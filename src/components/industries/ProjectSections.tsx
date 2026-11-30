@@ -26,6 +26,8 @@ export type ProjectRecord = {
   icon: IconKey;
   /** a photograph for the record (from the MWC field library, not necessarily this project) */
   image?: { src: string; alt: string };
+  /** phrases for the scrolling band along the foot of the record's card */
+  band?: string[];
 };
 
 const textLink =
