@@ -31,10 +31,10 @@ export type StackKey =
   | "generator";
 export type StackItem = { lead: string; text: string; stack?: StackKey; icon?: string };
 
-const N_MAX = 4;
+const N_MAX = 6;
 const HALF = 100; // plate half-size (world units)
-// vertical gap between plates: four plates sit a little closer than three
-const gapFor = (n: number) => (n > 3 ? 72 : 96);
+// vertical gap between plates: four plates sit a little closer than three, six closer still
+const gapFor = (n: number) => (n > 4 ? 56 : n > 3 ? 72 : 96);
 const plateZ = (i: number, n: number) => (n - 1 - i) * gapFor(n); // item 0 on top
 /** how much taller the stack stands than the three-plate original */
 const extraFor = (n: number) => plateZ(0, n) - plateZ(0, 3);

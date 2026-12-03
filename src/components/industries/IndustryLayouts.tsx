@@ -397,7 +397,7 @@ export function TimelineSection({
 // in the same columns as the project pages' points, with the records' rail
 // down the left: ruled ticks, a longer tick at each row, and a dot that
 // travels down with the scroll, turning the rail and each row's tick blue.
-function RailedRows({ items }: { items: { lead: string; text: string }[] }) {
+export function RailedRows({ items }: { items: { lead: string; text: string }[] }) {
   const list = useRef<HTMLUListElement>(null);
   const reduce = useReducedMotion();
   const [stops, setStops] = useState<number[]>([]);
