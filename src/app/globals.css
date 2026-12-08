@@ -617,3 +617,11 @@ body {
     --cs-link: 24px;
   }
 }
+
+/* Workstreams figures (Hairline): the highlighted parts take a pale sky
+   wash under their sky line, so the one thing the figure is about reads in
+   colour. Scoped to the panels; the kernel's own styles stay untouched. */
+.ws-figure > svg .hi:not(.nf) {
+  fill: #dcecfa;
+  transition: fill 260ms cubic-bezier(0.5, 0, 0.1, 1), stroke 260ms cubic-bezier(0.5, 0, 0.1, 1);
+}

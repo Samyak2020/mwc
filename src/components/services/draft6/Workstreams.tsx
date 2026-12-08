@@ -4,17 +4,32 @@ import { useEffect, useRef, useState } from "react";
 import { Rise } from "@/components/motion/Rise";
 import { Arrow } from "@/components/ui/Arrow";
 import { allServices as c } from "../allServicesData";
-import { GRAPHICS } from "./Graphics";
+import { HairlineFigure, type FigureName } from "./hairline/HairlineFigure";
 import { h2, lenisTo } from "./shared";
 
 // The Workstreams (after the Concierge reference): heading and intro, then
-// three columns. A radio list of the eight on the left stays pinned and marks
-// the one being read; each entry's name and line sit in the middle, with a
-// dark panel to the right drawn in the Hark style: hairline diagrams and
-// charts of what that Workstream does. Phones drop the list and stack entry
-// over panel.
+// three columns. A list of the eight on a rail at the left stays pinned and
+// marks the one being read; each entry's name and line sit in the middle, with a
+// grey panel to the right holding a Hairline figure: an isometric line
+// drawing of what that Workstream does, which answers the pointer. Phones
+// drop the list and stack entry over panel.
 
 const ids = c.workstreams.items.map((_, i) => `d6-ws-${i + 1}`);
+
+// one Hairline figure per Workstream, in the doc's order
+const FIGURES: FigureName[] = ["contract", "baseline", "schedule", "floors", "lockout", "docket", "review", "cutover"];
+
+// the figures' palette, tuned to the grey panel: white plates stand off the
+// grey, lines are navy-tinted greys, and the one highlight is the brand sky
+// (filled with a pale sky wash in globals.css, .ws-figure)
+const palette = {
+  "--hairline-plate": "#ffffff",
+  "--hairline-hi": "#2089d8",
+  "--hairline-edge": "#3d4f75",
+  "--hairline-mid": "#8492ad",
+  "--hairline-lo": "#c3cbdb",
+  "--hairline-stroke": "1",
+} as React.CSSProperties;
 
 export function Draft6Workstreams() {
   const w = c.workstreams;
@@ -44,7 +59,7 @@ export function Draft6Workstreams() {
   }, []);
 
   return (
-    <section data-nav-theme="light" aria-labelledby="d6-ws-heading" className="shell pt-24 lg:pt-u-160">
+    <section data-nav-theme="light" aria-labelledby="d6-ws-heading" className="shell pt-32 lg:pt-u-224">
       <div className="max-w-[720px]">
         <h2 id="d6-ws-heading" className={h2}>
           {w.heading}
@@ -57,11 +72,17 @@ export function Draft6Workstreams() {
       <div className="mt-12 grid gap-x-10 lg:mt-u-72 lg:grid-cols-[calc(var(--u)*220)_minmax(0,1fr)] lg:gap-x-u-48">
         {/* the list: pinned on desktop */}
         <div className="hidden lg:block">
-          <ol className="sticky top-[calc(var(--u)*120)] flex flex-col gap-1">
+          {/* a rail down the left; each entry hangs off it on a tick, the one being
+              read on a longer, darker tick with the rail darkened beside it */}
+          <ol className="sticky top-[calc(var(--u)*120)] flex flex-col gap-1 border-l border-fg/15">
             {w.items.map((it, i) => {
               const on = i === active;
               return (
-                <li key={it.lead}>
+                <li key={it.lead} className="relative">
+                  <span
+                    aria-hidden
+                    className={`absolute top-0 bottom-0 -left-px w-[2px] origin-center bg-fg transition-transform duration-[var(--duration-base)] ${on ? "scale-y-100" : "scale-y-0"}`}
+                  />
                   <a
                     href={`#${ids[i]}`}
                     aria-current={on ? "true" : undefined}
@@ -69,15 +90,15 @@ export function Draft6Workstreams() {
                       e.preventDefault();
                       lenisTo(ids[i], -120);
                     }}
-                    className={`group flex items-center gap-3 rounded-[2px] py-1.5 text-[15px] leading-[1.3] transition-colors duration-[var(--duration-base)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy ${
+                    className={`group flex items-start gap-2.5 rounded-[2px] py-1.5 text-[15px] leading-[1.3] transition-colors duration-[var(--duration-base)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky ${
                       on ? "text-fg" : "text-fg/50 hover:text-fg/80"
                     }`}
                   >
-                    <span
-                      aria-hidden
-                      className={`grid size-[14px] shrink-0 place-items-center rounded-full border transition-colors duration-[var(--duration-base)] ${on ? "border-fg" : "border-fg/30 group-hover:border-fg/55"}`}
-                    >
-                      <span className={`size-1.5 rounded-full bg-fg transition-transform duration-[var(--duration-base)] ${on ? "scale-100" : "scale-0"}`} />
+                    {/* the tick: a fixed slot, so the label holds still as its tick grows */}
+                    <span aria-hidden className="mt-[9px] flex w-4 shrink-0">
+                      <span
+                        className={`h-px transition-[width,background-color] duration-[var(--duration-base)] ${on ? "w-4 bg-fg" : "w-2.5 bg-fg/30 group-hover:bg-fg/55"}`}
+                      />
                     </span>
                     {it.lead}
                   </a>
@@ -90,15 +111,14 @@ export function Draft6Workstreams() {
         {/* the entries, each with its panel */}
         <ol className="flex flex-col gap-4 lg:gap-6">
           {w.items.map((it, i) => {
-            const Graphic = GRAPHICS[i];
             return (
               <li key={it.lead} id={ids[i]} className="grid scroll-mt-32 gap-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] md:gap-10 lg:gap-u-48">
                 <div className="md:pt-8">
-                  <p className="text-sm text-fg/45 tabular-nums">{`${i + 1}/${w.items.length}`}</p>
+                  <p className="text-sm text-fg/50 tabular-nums">{`${i + 1}/${w.items.length}`}</p>
                   <h3 className="mt-3 text-[22px] leading-[1.2] font-semibold tracking-[-0.015em] text-balance">
                     <a
                       href={it.href}
-                      className="cta group inline-flex items-baseline gap-2 transition-colors duration-[var(--duration-base)] hover:text-navy focus-visible:rounded-[2px] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-navy"
+                      className="cta group inline-flex items-baseline gap-2 transition-colors duration-[var(--duration-base)] hover:text-navy focus-visible:rounded-[2px] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky"
                     >
                       {it.lead}
                       <span className="translate-y-px text-fg/50 transition-colors duration-[var(--duration-base)] group-hover:text-navy">
@@ -109,10 +129,8 @@ export function Draft6Workstreams() {
                   <p className="mt-4 max-w-[44ch] text-[17px] leading-[1.6] text-fg/65">{it.text}</p>
                 </div>
                 {/* phones: the panel runs edge to edge so the drawing gets the full width */}
-                <div className="grid min-h-[260px] place-items-center rounded-[4px] bg-navy p-4 text-bg max-sm:-mx-4 max-sm:rounded-none sm:p-8 md:min-h-[400px] lg:p-10">
-                  <div className="w-full max-w-[480px]">
-                    <Graphic />
-                  </div>
+                <div style={palette} className="grid min-h-[260px] place-items-center rounded-[4px] bg-[#edf0f4] p-2 max-sm:-mx-4 max-sm:rounded-none sm:p-4 md:min-h-[400px] lg:p-6">
+                  <HairlineFigure name={FIGURES[i]} className="ws-figure w-full max-w-[520px]" />
                 </div>
               </li>
             );
@@ -127,7 +145,7 @@ export function Draft6Workstreams() {
             <li key={a.href}>
               <a
                 href={a.href}
-                className="inline-block py-0.5 text-base text-fg/75 underline decoration-fg/30 underline-offset-4 transition-[color,text-decoration-color] duration-[var(--duration-fast)] hover:text-navy hover:decoration-current"
+                className="inline-block py-0.5 text-base text-fg/65 underline decoration-fg/30 underline-offset-4 transition-[color,text-decoration-color] duration-[var(--duration-base)] hover:text-navy hover:decoration-current"
               >
                 {a.label}
               </a>

@@ -11,15 +11,15 @@ import { h2 } from "./shared";
 // heading and intro that stay put on the left, the content on the right.
 
 /** the two-column frame: heading (and intro) pinned left, content right */
-function Split({ id, heading, intro, children, className = "" }: { id: string; heading: string; intro?: string; children: React.ReactNode; className?: string }) {
+function Split({ id, heading, intro, children, className = "", spacing = "pt-24 lg:pt-u-160" }: { id: string; heading: string; intro?: string; children: React.ReactNode; className?: string; spacing?: string }) {
   return (
-    <section data-nav-theme="light" aria-labelledby={id} className={`shell grid gap-10 pt-24 lg:grid-cols-[calc(var(--u)*420)_minmax(0,1fr)] lg:gap-u-96 lg:pt-u-160 ${className}`}>
+    <section data-nav-theme="light" aria-labelledby={id} className={`shell grid gap-10 ${spacing} lg:grid-cols-[calc(var(--u)*420)_minmax(0,1fr)] lg:gap-u-96 ${className}`}>
       <div className="lg:sticky lg:top-[calc(var(--u)*120)] lg:self-start">
         <h2 id={id} className={h2}>
           {heading}
         </h2>
         {intro && (
-          <Rise as="p" order={1} className="mt-5 text-lg leading-[1.55] text-fg/65">
+          <Rise as="p" order={1} className="mt-5 text-lg lg:mt-6 leading-[1.55] text-fg/65">
             {intro}
           </Rise>
         )}
@@ -33,7 +33,7 @@ function Split({ id, heading, intro, children, className = "" }: { id: string; h
 export function Draft6Letter() {
   const l = c.letter;
   return (
-    <Split id="d6-letter" heading={l.heading}>
+    <Split id="d6-letter" heading={l.heading} spacing="pt-32 lg:pt-u-224">
       <div className="flex max-w-[62ch] flex-col gap-6 text-[18px] leading-[1.6] text-fg/80 lg:fs-u-19">
         {l.paragraphs.map((p, i) => (
           <Rise as="p" key={p} order={i}>
@@ -47,7 +47,7 @@ export function Draft6Letter() {
         </span>
         <span>
           <span className="block text-base font-semibold">{l.signature.name}</span>
-          <span className="block text-sm text-fg/55">{l.signature.role}</span>
+          <span className="block text-sm text-fg/50">{l.signature.role}</span>
         </span>
       </Rise>
     </Split>
@@ -76,7 +76,7 @@ export function Draft6Visibility() {
         <ol className="mt-10 border-t border-fg/15">
           {v.items.map((it, i) => (
             <li key={it.lead} className="grid gap-2 border-b border-fg/15 py-6 sm:grid-cols-[48px_minmax(0,5fr)_minmax(0,7fr)] sm:gap-6">
-              <span className="text-sm text-fg/45 tabular-nums">{`${i + 1}/${v.items.length}`}</span>
+              <span className="text-sm text-fg/50 tabular-nums">{`${i + 1}/${v.items.length}`}</span>
               <p className="text-lg leading-[1.3] font-semibold">{it.lead}</p>
               <p className="text-base leading-[1.55] text-fg/65">{it.text}</p>
             </li>
@@ -84,7 +84,7 @@ export function Draft6Visibility() {
         </ol>
       </div>
       <div className="hidden lg:block">
-        <LayerStack header={intro(true)} items={v.items.map((it, i) => ({ lead: it.lead, text: it.text, stack: STACK[i] }))} />
+        <LayerStack header={intro(false)} items={v.items.map((it, i) => ({ lead: it.lead, text: it.text, stack: STACK[i] }))} />
       </div>
     </section>
   );
@@ -104,7 +104,7 @@ export function Draft6Work() {
           >
             {l.label}
             <span className="shrink-0 text-fg/50 transition-colors duration-[var(--duration-base)] group-hover:text-navy">
-              <Arrow width={18} />
+              <Arrow width={16} />
             </span>
           </a>
         ))}

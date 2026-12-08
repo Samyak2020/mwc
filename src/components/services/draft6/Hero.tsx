@@ -68,14 +68,14 @@ export function MwcMark({ className = "" }: { className?: string }) {
 
 /** a Workstream card: its number in a square, then its name, on white */
 const pill =
-  "inline-flex items-center gap-3 rounded-[4px] bg-bg py-2 pr-4 pl-2 text-[15px] leading-[1.25] font-medium text-fg shadow-[0_12px_24px_-12px_rgb(0_20_64/0.4)] transition-colors duration-[var(--duration-fast)] hover:text-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bg";
+  "inline-flex items-center gap-3 rounded-[4px] bg-bg py-2 pr-4 pl-2 text-[15px] leading-[1.25] font-medium text-fg shadow-[0_12px_24px_-12px_rgb(0_20_64/0.4)] transition-colors duration-[var(--duration-base)] hover:text-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bg";
 /** the second action: a quiet translucent button beside the navy one */
 const ghost =
-  "inline-flex items-center gap-[9px] rounded-[4px] border border-bg/30 bg-[rgb(0_20_64/0.3)] px-6 py-4 text-base leading-[1.1] font-semibold tracking-[-0.005em] whitespace-nowrap text-bg transition-colors duration-[var(--duration-fast)] hover:border-bg/55 hover:bg-[rgb(0_20_64/0.45)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bg";
+  "inline-flex items-center gap-[9px] rounded-[4px] border border-bg/30 bg-[rgb(0_20_64/0.3)] px-6 py-4 text-base leading-[1.1] font-semibold tracking-[-0.005em] whitespace-nowrap text-bg transition-colors duration-[var(--duration-base)] hover:border-bg/55 hover:bg-[rgb(0_20_64/0.45)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bg";
 
 function Num({ n }: { n: number }) {
   return (
-    <span aria-hidden className="grid size-7 shrink-0 place-items-center rounded-[2px] border border-fg/30 text-[13px] leading-none font-medium text-fg/70 tabular-nums">
+    <span aria-hidden className="grid size-7 shrink-0 place-items-center rounded-[2px] border border-fg/30 text-[13px] leading-none font-medium text-fg/65 tabular-nums">
       {n}
     </span>
   );
@@ -170,7 +170,7 @@ export function Draft6Hero() {
   return (
     <header data-hero data-nav-theme="dark" data-nav-clear="" className="transition-grid relative isolate overflow-hidden bg-sky text-bg">
       <div className="shell flex flex-col items-center pt-32 pb-16 text-center lg:min-h-[clamp(680px,92svh,860px)] lg:pt-[calc(var(--u)*160)] lg:pb-u-72">
-        <motion.h1 {...rise(0)} className="max-w-[20ch] font-display text-[36px] leading-[1.08] font-medium tracking-[-0.025em] text-balance sm:text-[48px] lg:max-w-none lg:fs-u-60">
+        <motion.h1 {...rise(0)} className="max-w-[20ch] font-display text-[36px] leading-[1.08] font-semibold tracking-[-0.025em] text-balance sm:text-[48px] lg:max-w-none lg:fs-u-60">
           {/* the H1, broken by hand into two lines on desktop */}
           <span className="lg:block">Project Management Consulting </span>
           <span className="lg:block">Services Built on Eight Workstreams</span>

@@ -249,8 +249,14 @@ export function LayerStack({ items, header }: { items: StackItem[]; header?: Rea
   const vb = { x: 10, y: -210 - extra, w: 575, h: 560 + extra };
   const need = Math.round((640 * vb.h) / vb.w + 80);
   const pctY = (y: number) => `${((y - vb.y) / vb.h) * 100}%`;
-  const railTop = layers[0].cy - 70;
-  const railBot = layers[n - 1].cy + 70;
+  // the stops on the rail: at each layer's height, fanned out a little when
+  // there are four or more so their two-line labels get room between them
+  // (the leader from the stack to the rail angles to meet them)
+  const mid = (layers[0].cy + layers[n - 1].cy) / 2;
+  const fan = compact ? 1.3 : 1;
+  const stops = layers.map((L) => mid + (L.cy - mid) * fan);
+  const railTop = stops[0] - 70;
+  const railBot = stops[n - 1] + 70;
 
   return (
     <>
@@ -358,7 +364,7 @@ export function LayerStack({ items, header }: { items: StackItem[]; header?: Rea
               ))}
               <motion.line
                 initial={false}
-                animate={{ y1: layers[active].cy, y2: layers[active].cy }}
+                animate={{ y1: layers[active].cy, y2: stops[active] }}
                 transition={t}
                 x1={BOX_RIGHT}
                 x2={RAIL_X}
@@ -366,10 +372,10 @@ export function LayerStack({ items, header }: { items: StackItem[]; header?: Rea
                 strokeOpacity={0.6}
                 strokeWidth={0.8}
               />
-              <motion.rect initial={false} animate={{ y: layers[active].cy - 9 }} transition={t} x={RAIL_X - 2.5} width={5} height={18} fill="#2089d8" />
+              <motion.rect initial={false} animate={{ y: stops[active] - 9 }} transition={t} x={RAIL_X - 2.5} width={5} height={18} fill="#2089d8" />
             </svg>
             {/* stops (HTML so they're real buttons), placed on the rail */}
-            {layers.map((L, i) => (
+            {stops.map((y, i) => (
               <button
                 key={i}
                 type="button"
@@ -377,7 +383,7 @@ export function LayerStack({ items, header }: { items: StackItem[]; header?: Rea
                 aria-current={i === active ? "step" : undefined}
                 // four stops sit closer together, so number and label share one line
                 className={`absolute -translate-y-1/2 text-left ${compact ? "flex w-[150px] items-start gap-2" : "w-[150px]"}`}
-                style={{ left: `${((RAIL_X + 18 - vb.x) / vb.w) * 100}%`, top: pctY(L.cy) }}
+                style={{ left: `${((RAIL_X + 18 - vb.x) / vb.w) * 100}%`, top: pctY(y) }}
               >
                 <span
                   className={`inline-block px-2 py-1 text-xs leading-none font-medium tabular-nums transition-colors duration-[var(--duration-base)] ${
