@@ -3,7 +3,10 @@
  * package @lucasmarkes/hairline's src/core). MIT License, Copyright (c) 2026
  * Lucas Marques: https://github.com/lucasmarkes/hairline
  *
- * The only addition is the export at the end, so the page can import it.
+ * Additions: the export at the end, so the page can import it; and a top
+ * face for every solid (prism() returns `top`, solid() draws it between the
+ * silhouette and the crease, put() writes it), so the All Services page can
+ * shade tops and sides apart, like the nav's industry drawings.
  */
 /* eslint-disable */
 // @ts-nocheck
@@ -250,7 +253,8 @@ var HL = (() => {
   function prism(P, front, ring, inner, z0, z1) {
     return {
       sil: poly(hull(ringAt(P, ring, z1).concat(ringAt(P, ring, z0)))),
-      crease: inner ? open(ringAt(P, run(inner, front), z1)) : ""
+      crease: inner ? open(ringAt(P, run(inner, front), z1)) : "",
+      top: poly(ringAt(P, ring, z1))
     };
   }
   var rings = (x0, y0, x1, y1, r, b) => [
@@ -372,11 +376,13 @@ var HL = (() => {
   }
   function solid(parent) {
     const g = mk("g", {}, parent);
-    return { g, sil: mk("path", { class: "sil" }, g), cr: mk("path", { class: "nf lo" }, g) };
+    const sil = mk("path", { class: "sil" }, g), top = mk("path", { class: "top" }, g);
+    return { g, sil, top, cr: mk("path", { class: "nf lo" }, g) };
   }
   var put = (el, s) => {
     el.sil.setAttribute("d", s.sil);
     el.cr.setAttribute("d", s.crease);
+    if (el.top) el.top.setAttribute("d", s.top || "");
   };
   var flatDot = (parent, C, r, cls) => mk("ellipse", { rx: r2(r * C.S), ry: r2(r * C.S * C.k), class: cls }, parent);
   var place = (el, q) => {

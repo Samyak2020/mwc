@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import { LayerStack, type StackKey } from "@/components/industries/LayerStack";
 import { Rise, RiseEach } from "@/components/motion/Rise";
 import { Arrow } from "@/components/ui/Arrow";
 import { allServices as c } from "../allServicesData";
@@ -51,42 +50,6 @@ export function Draft6Letter() {
         </span>
       </Rise>
     </Split>
-  );
-}
-
-/** cost and schedule visibility: the industry pages' layer stack, one
- * plate per item with its object, stepping through as the page scrolls;
- * phones get the six as ruled entries */
-const STACK: StackKey[] = ["costs", "estimates", "schedule", "package", "report", "systems"];
-
-export function Draft6Visibility() {
-  const v = c.visibility;
-  const intro = (withId: boolean) => (
-    <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_calc(var(--u)*640)] lg:items-end lg:gap-u-96">
-      <h2 id={withId ? "d6-visibility" : undefined} className={h2}>
-        {v.heading}
-      </h2>
-      <p className="text-lg leading-[1.55] text-fg/65">{v.intro}</p>
-    </div>
-  );
-  return (
-    <section data-nav-theme="light" aria-labelledby="d6-visibility" className="shell pt-24 lg:pt-u-160">
-      <div className="lg:hidden">
-        {intro(true)}
-        <ol className="mt-10 border-t border-fg/15">
-          {v.items.map((it, i) => (
-            <li key={it.lead} className="grid gap-2 border-b border-fg/15 py-6 sm:grid-cols-[48px_minmax(0,5fr)_minmax(0,7fr)] sm:gap-6">
-              <span className="text-sm text-fg/50 tabular-nums">{`${i + 1}/${v.items.length}`}</span>
-              <p className="text-lg leading-[1.3] font-semibold">{it.lead}</p>
-              <p className="text-base leading-[1.55] text-fg/65">{it.text}</p>
-            </li>
-          ))}
-        </ol>
-      </div>
-      <div className="hidden lg:block">
-        <LayerStack header={intro(false)} items={v.items.map((it, i) => ({ lead: it.lead, text: it.text, stack: STACK[i] }))} />
-      </div>
-    </section>
   );
 }
 

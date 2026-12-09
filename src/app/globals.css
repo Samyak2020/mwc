@@ -621,7 +621,65 @@ body {
 /* Workstreams figures (Hairline): the highlighted parts take a pale sky
    wash under their sky line, so the one thing the figure is about reads in
    colour. Scoped to the panels; the kernel's own styles stay untouched. */
-.ws-figure > svg .hi:not(.nf) {
-  fill: #dcecfa;
+/* All Services Workstream figures, shaded like the nav's industry drawings
+   (IndustryGraphic): pale gradient tops, darker sides, edges only hinted,
+   lines in soft ink, sky gradient with grain where the Workstream acts. The
+   gradients and grain are defined once in Workstreams.tsx (WsDefs). */
+.ws-figure > svg {
+  filter: drop-shadow(10px 14px 12px rgb(27 33 64 / 0.12));
+}
+.ws-figure > svg :is(path, polygon, ellipse, line, circle) {
+  fill: url(#wsg-top);
+  stroke: rgb(42 46 58 / 0.16);
+  stroke-width: 0.8;
   transition: fill 260ms cubic-bezier(0.5, 0, 0.1, 1), stroke 260ms cubic-bezier(0.5, 0, 0.1, 1);
+}
+/* a solid's silhouette is its sides; everything flat reads as a top */
+.ws-figure > svg .sil {
+  fill: url(#wsg-side);
+}
+.ws-figure > svg .top,
+.ws-figure > svg .fo {
+  fill: url(#wsg-top);
+  stroke: none;
+}
+.ws-figure > svg .nf {
+  fill: none;
+  stroke: rgb(42 46 58 / 0.55);
+  stroke-width: 0.9;
+}
+.ws-figure > svg .nf.lo {
+  stroke: rgb(42 46 58 / 0.2);
+}
+.ws-figure > svg .nf.sil {
+  stroke: rgb(42 46 58 / 0.22);
+}
+.ws-figure > svg .nf.dash {
+  stroke: rgb(42 46 58 / 0.35);
+}
+.ws-figure > svg .hi:not(.nf),
+.ws-figure > svg .dot {
+  fill: url(#wsg-sky);
+  stroke: rgb(31 120 209 / 0.35);
+  filter: url(#wsg-grain);
+}
+.ws-figure > svg g:has(> .sil.hi) > .top {
+  fill: url(#wsg-sky-top);
+}
+.ws-figure > svg .nf.hi {
+  stroke: #1f78d1;
+  stroke-width: 1.2;
+  filter: none;
+}
+.ws-figure > svg .dot.m {
+  fill: #8492ad;
+  filter: none;
+}
+.ws-figure > svg .dot.off {
+  fill: #c5cbd8;
+  filter: none;
+}
+.ws-figure > svg .ghost path {
+  fill: none;
+  stroke: rgb(42 46 58 / 0.12);
 }

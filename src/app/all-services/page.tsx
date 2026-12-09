@@ -6,7 +6,8 @@ import { Cta4 } from "@/components/comp4/Cta4";
 import { allServices as c } from "@/components/services/allServicesData";
 import { Draft6Hero } from "@/components/services/draft6/Hero";
 import { Draft6Workstreams } from "@/components/services/draft6/Workstreams";
-import { Draft6Letter, Draft6Visibility, Draft6Work } from "@/components/services/draft6/Sections";
+import { Draft6Letter, Draft6Work } from "@/components/services/draft6/Sections";
+import { Draft6Visibility } from "@/components/services/draft6/Visibility";
 import { Draft6Process } from "@/components/services/draft6/Process";
 
 export const metadata: Metadata = { title: c.seo.title, description: c.seo.description };

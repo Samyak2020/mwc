@@ -4,14 +4,18 @@ import { useEffect, useRef, useState } from "react";
 import { Rise } from "@/components/motion/Rise";
 import { Arrow } from "@/components/ui/Arrow";
 import { allServices as c } from "../allServicesData";
+import { Blueprint } from "@/components/nav/Blueprint";
 import { HairlineFigure, type FigureName } from "./hairline/HairlineFigure";
 import { h2, lenisTo } from "./shared";
 
 // The Workstreams (after the Concierge reference): heading and intro, then
 // three columns. A list of the eight on a rail at the left stays pinned and
 // marks the one being read; each entry's name and line sit in the middle, with a
-// grey panel to the right holding a Hairline figure: an isometric line
-// drawing of what that Workstream does, which answers the pointer. Phones
+// light panel to the right holding a Hairline figure: an isometric drawing of
+// what that Workstream does, which answers the pointer. The figures are shaded
+// like the nav's industry drawings (pale gradient tops, darker sides, edges
+// only hinted, grainy sky accents, a soft shadow, a faded blueprint below);
+// the shading lives in globals.css under .ws-figure, the gradients in WsDefs. Phones
 // drop the list and stack entry over panel.
 
 const ids = c.workstreams.items.map((_, i) => `d6-ws-${i + 1}`);
@@ -19,17 +23,52 @@ const ids = c.workstreams.items.map((_, i) => `d6-ws-${i + 1}`);
 // one Hairline figure per Workstream, in the doc's order
 const FIGURES: FigureName[] = ["contract", "baseline", "schedule", "floors", "lockout", "docket", "review", "cutover"];
 
-// the figures' palette, tuned to the grey panel: white plates stand off the
-// grey, lines are navy-tinted greys, and the one highlight is the brand sky
-// (filled with a pale sky wash in globals.css, .ws-figure)
-const palette = {
-  "--hairline-plate": "#ffffff",
-  "--hairline-hi": "#2089d8",
-  "--hairline-edge": "#3d4f75",
-  "--hairline-mid": "#8492ad",
-  "--hairline-lo": "#c3cbdb",
-  "--hairline-stroke": "1",
-} as React.CSSProperties;
+// the gradients and grain the figures' CSS points at, as the nav's industry
+// drawings define them (IndustryGraphic); drawn once for the whole section
+function WsDefs() {
+  return (
+    <svg width="0" height="0" aria-hidden className="absolute">
+      <defs>
+        <linearGradient id="wsg-top" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#ffffff" />
+          <stop offset="1" stopColor="#e3e7ef" />
+        </linearGradient>
+        <linearGradient id="wsg-side" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#d9dee8" />
+          <stop offset="1" stopColor="#b9c0cd" />
+        </linearGradient>
+        <linearGradient id="wsg-sky" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#8fd8ff" />
+          <stop offset="0.55" stopColor="#3a9ff0" />
+          <stop offset="1" stopColor="#2070d8" />
+        </linearGradient>
+        <linearGradient id="wsg-sky-top" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#c4ebff" />
+          <stop offset="1" stopColor="#6ab8f5" />
+        </linearGradient>
+        <filter id="wsg-grain" x="0" y="0" width="100%" height="100%">
+          <feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="1" seed="4" result="n" />
+          <feColorMatrix in="n" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  1.6 0 0 0 -0.75" result="speck" />
+          <feComposite in="speck" in2="SourceAlpha" operator="in" result="g" />
+          <feComponentTransfer in="g" result="gs">
+            <feFuncA type="linear" slope="0.22" />
+          </feComponentTransfer>
+          <feMerge>
+            <feMergeNode in="SourceGraphic" />
+            <feMergeNode in="gs" />
+          </feMerge>
+        </filter>
+        <radialGradient id="wsg-fade" cx="50%" cy="55%" r="62%">
+          <stop offset="0.4" stopColor="#fff" stopOpacity="1" />
+          <stop offset="1" stopColor="#fff" stopOpacity="0" />
+        </radialGradient>
+        <mask id="wsg-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="400" height="320">
+          <rect width="400" height="320" fill="url(#wsg-fade)" />
+        </mask>
+      </defs>
+    </svg>
+  );
+}
 
 export function Draft6Workstreams() {
   const w = c.workstreams;
@@ -59,7 +98,8 @@ export function Draft6Workstreams() {
   }, []);
 
   return (
-    <section data-nav-theme="light" aria-labelledby="d6-ws-heading" className="shell pt-32 lg:pt-u-224">
+    <section data-nav-theme="light" aria-labelledby="d6-ws-heading" className="relative shell pt-32 lg:pt-u-224">
+      <WsDefs />
       <div className="max-w-[720px]">
         <h2 id="d6-ws-heading" className={h2}>
           {w.heading}
@@ -129,7 +169,13 @@ export function Draft6Workstreams() {
                   <p className="mt-4 max-w-[44ch] text-[17px] leading-[1.6] text-fg/65">{it.text}</p>
                 </div>
                 {/* phones: the panel runs edge to edge so the drawing gets the full width */}
-                <div style={palette} className="grid min-h-[260px] place-items-center rounded-[4px] bg-[#edf0f4] p-2 max-sm:-mx-4 max-sm:rounded-none sm:p-4 md:min-h-[400px] lg:p-6">
+                <div className="relative isolate grid min-h-[260px] place-items-center overflow-hidden rounded-[4px] bg-[#f4f6fa] p-2 max-sm:-mx-4 max-sm:rounded-none sm:p-4 md:min-h-[400px] lg:p-6">
+                  {/* the plans underneath, fading out to the panel's edges */}
+                  <svg viewBox="0 0 400 320" preserveAspectRatio="xMidYMid slice" aria-hidden className="absolute inset-0 -z-10 size-full">
+                    <g mask="url(#wsg-mask)">
+                      <Blueprint ox={200} oy={170} scale={1.3} variant={i} sheet={{ x0: -185, y0: -185, x1: 185, y1: 185 }} ink="#3f6db3" paper="#2089d8" paperOpacity={0.05} />
+                    </g>
+                  </svg>
                   <HairlineFigure name={FIGURES[i]} className="ws-figure w-full max-w-[520px]" />
                 </div>
               </li>

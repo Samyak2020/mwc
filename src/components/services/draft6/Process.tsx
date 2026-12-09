@@ -111,7 +111,7 @@ export function Draft6Process() {
   const arrow = "grid size-8 place-items-center rounded-[4px] border border-bg/30 text-bg transition-colors duration-[var(--duration-base)] hover:border-bg/60 hover:bg-bg/10 disabled:cursor-default disabled:opacity-35 disabled:hover:bg-transparent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky";
 
   return (
-    <section data-nav-theme="dark" aria-labelledby="d6-process" className="mt-24 bg-navy py-24 text-bg lg:mt-u-160 lg:py-u-120">
+    <section data-nav-theme="dark" aria-labelledby="d6-process" className="bg-navy py-24 text-bg lg:py-u-120">
       <div className="shell">
         <h2 id="d6-process" className={`${h2} max-w-[14ch]`}>
           {c.process.heading}
