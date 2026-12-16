@@ -18,10 +18,14 @@ import { h2 } from "./shared";
 // the reference's rule: a card `dist` px past the start turns dist / K degrees
 // and drops 10% of its height per degree. K is set from the viewport width.
 const K_PER_VW = 0.21;
-const DROP_PER_DEG = 10; // % of card height
+const DROP_PER_DEG = 0.1; // of card height
 const SCROLL_PER_PX = 1.15; // page scroll per px of row travel
 
-type Geo = { card: number; gap: number; k: number; travel: number };
+// a card's height: its drawing (388 x 290) plus the words under it
+const CARD_ART = 290 / 388;
+const CARD_TEXT = 165;
+
+type Geo = { card: number; gap: number; k: number; travel: number; shift: number; drop: number };
 
 export function Draft6Visibility() {
   const v = c.visibility;
@@ -29,14 +33,24 @@ export function Draft6Visibility() {
   const outer = useRef<HTMLElement>(null);
   const [geo, setGeo] = useState<Geo | null>(null);
 
-  // measure: cards are 26vw wide (clamped), 80px apart; the row travels until
+  // measure: cards are 26vw wide (clamped), larger when the window is tall
+  // enough to leave room under them, and what is still spare is split above
+  // and below; the row travels until
   // the last card reaches the start
   useLayoutEffect(() => {
     const fit = () => {
       const vw = window.innerWidth;
-      const card = Math.min(420, Math.max(300, vw * 0.26));
+      const vh = window.innerHeight;
+      const top = Math.max(330, Math.min(vw, 1440) / 4);
+      const room = vh - top - 96;
+      const base = Math.min(420, Math.max(300, vw * 0.26));
+      const card = Math.max(base, Math.min(600, vw * 0.42, (room - CARD_TEXT) / CARD_ART));
+      // cards grown for a tall window keep the same climb from one to the next,
+      // so the one leaving stays clear of the heading
+      const drop = ((base * CARD_ART + CARD_TEXT) * DROP_PER_DEG * base) / card;
+      const shift = Math.max(0, (room - card * CARD_ART - CARD_TEXT) / 2);
       const gap = Math.round(Math.min(96, Math.max(48, vw * 0.055)));
-      setGeo({ card, gap, k: vw * K_PER_VW, travel: (n - 1) * (card + gap) });
+      setGeo({ card, gap, k: vw * K_PER_VW, travel: (n - 1) * (card + gap), shift, drop });
     };
     fit();
     window.addEventListener("resize", fit);
@@ -67,10 +81,12 @@ export function Draft6Visibility() {
       {/* desktop: pinned, scroll-driven */}
       <div className="hidden lg:block lg:h-[var(--pin-h,100svh)]">
         <div className="transition-grid sticky top-0 h-svh overflow-hidden bg-night">
-          <div className="shell pt-[calc(var(--u)*140)]">{intro}</div>
+          <div className="shell pt-[calc(var(--u)*140)]" style={{ translate: `0 ${geo?.shift ?? 0}px` }}>
+            {intro}
+          </div>
           {geo && (
             <motion.ol
-              style={{ x }}
+              style={{ x, marginTop: geo.shift }}
               className="absolute top-[max(330px,calc(var(--u)*360))] left-[30vw] flex"
               aria-label={v.heading}
             >
@@ -101,7 +117,7 @@ function TiltCard({ i, n, lead, text, x, geo }: { i: number; n: number; lead: st
   const step = geo.card + geo.gap;
   const deg = useTransform(x, (v) => (i * step + v) / geo.k);
   const rotate = useTransform(deg, (d) => `${d}deg`);
-  const y = useTransform(deg, (d) => `${d * DROP_PER_DEG}%`);
+  const y = useTransform(deg, (d) => d * geo.drop);
   return (
     <li className="shrink-0" style={{ width: geo.card, marginRight: geo.gap }}>
       <motion.div style={{ rotate, y }} className="h-full origin-center will-change-transform">

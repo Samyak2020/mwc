@@ -13,14 +13,14 @@ export const metadata: Metadata = {
 // Projects (copy: "MWC Website Content 2", word for word and in its order), on
 // the Power Generation template. With one record and no stages, the records sit
 // in place (StoryRecordList) rather than on the pinned timeline. Photographs
-// are placeholders until project images are supplied.
+// are stock (Unsplash) until project images are supplied.
 export default function MicrogridsPage() {
   return (
     <>
       <SiteNav v2 />
       <main>
         <StoryHero
-          image={{ src: "/resources/capability-power.jpg", alt: "MWC field work at a power facility" }}
+          image={{ src: "/projects/photos/microgrid-hero.jpg", alt: "An electrician in a hard hat connecting cables inside a switchgear cabinet", focus: "12% 50%" }}
           title={["Microgrid Project Management","for Critical Facilities"]}
           band={["Microgrids","Critical Facilities","Switchgear Tie-Ins","Backup Generation","Utility Coordination"]}
         />

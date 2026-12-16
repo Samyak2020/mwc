@@ -103,8 +103,8 @@ export default function CommercialIndustrialPage() {
             label: "Services for General Contractors",
             links: [
               { label: "Project Controls and Scheduling", href: "/services/project-controls-scheduling" },
-              { label: "Construction Safety Management", href: "/services/construction-safety-management" },
-              { label: "Project and Program Management", href: "/services/project-program-management" },
+              { label: "Construction Safety Management", href: "/services/safety-management" },
+              { label: "Project and Program Management", href: "/services/project-management" },
               { label: "See All Services", href: "/all-services" },
             ],
           }}

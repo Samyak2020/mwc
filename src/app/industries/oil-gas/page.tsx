@@ -68,6 +68,7 @@ export default function OilGasPage() {
 
         <CaseStudy
           id="case-heading"
+          photo="/industries/oil-gas-photo.jpg"
           heading={["Owner-Side Control on", "Fixed-Window Shutdowns"]}
           body={[
             "When many contractors share one site and the window can’t move, the owner needs someone checking the work and the invoices every day. MWC attends every shift change and outage meeting, reviews daily reports and time and material sheets against actual headcount, and challenges any claimed change already covered by the contract.",
@@ -88,7 +89,7 @@ export default function OilGasPage() {
             id: "safety-heading",
             heading: ["Safety Management", "for High-Hazard Work"],
             body: "MWC safety managers work inside your site safety program and hold each contractor to it. Coverage is matched to your shift plan, including night shift when the work requires it. On coal ash closure work, every MWC team member held 30-hour Occupational Safety and Health Administration training. Safe positioning around heavy haul equipment was enforced in the field.",
-            link: { label: "Strengthen Contractor Safety", href: "/services/construction-safety-management" },
+            link: { label: "Strengthen Contractor Safety", href: "/services/safety-management" },
           }}
           mobilize={{
             id: "mobilizing-heading",
@@ -118,7 +119,7 @@ export default function OilGasPage() {
                 {
                   lead: "Construction Safety Management",
                   text: "Contractor safety oversight matched to your shift plan.",
-                  href: "/services/construction-safety-management",
+                  href: "/services/safety-management",
                 },
               ],
             },

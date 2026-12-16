@@ -1,0 +1,157 @@
+import type { ReactNode } from "react";
+
+// What branches off each service in its page's hero hub: six short labels, each
+// naming a line of that page's scope list. The labels are ours, shortened from the page's copy.
+
+const p = (d: string) => <path d={d} />;
+// line icons on the 24 grid, as the Workstreams' own
+const I = {
+  clipcheck: p("M8.5 5H6.5A1.5 1.5 0 0 0 5 6.5v12A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.500v-12A1.5 1.5 0 0 0 17.5 5h-2M9 3.500h6v3H9zM8.500 13.200l2.400 2.300 4.600-5"),
+  change: p("M4.500 8.500h14M15 5l3.500 3.500L15 12M19.500 15.500h-14M9 12l-3.500 3.500L9 19"),
+  flag: p("M6 20.500v-17M6 4.500h12.500l-3 4 3 4H6"),
+  search: p("M10.500 17a6.500 6.500 0 1 0 0-13 6.500 6.500 0 0 0 0 13ZM15.300 15.300 20 20M7.800 10.600l2 2 3.400-4"),
+  report: p("M6.500 3.500h7.500l4.500 4.500v11a1.500 1.500 0 0 1-1.500 1.500H6.500A1.500 1.500 0 0 1 5 19V5a1.500 1.500 0 0 1 1.500-1.500ZM9 17v-3M12 17v-6M15 17v-4"),
+  package: p("M12 3.500 19.500 7.500v9L12 20.500l-7.500-4v-9L12 3.500ZM4.500 7.500l7.500 4 7.500-4M12 11.500v9M8.200 5.500l7.600 4"),
+  baseline: p("M4 19.500h16M4 12h16M7 12V7M12 12V4.500M17 12V8.500"),
+  alert: p("M12 4.500 20.500 19h-17L12 4.500ZM12 10v4.500M12 16.800v.2"),
+  proposal: p("M6.500 3.500h11A1.500 1.500 0 0 1 19 5v14a1.500 1.500 0 0 1-1.500 1.500h-11A1.500 1.500 0 0 1 5 19V5a1.500 1.500 0 0 1 1.500-1.500ZM8.500 8h7M8.500 12h7M8.500 16h4"),
+  office: p("M5 20.500V5.500A1.500 1.500 0 0 1 6.500 4h7A1.500 1.500 0 0 1 15 5.500v15M15 10h2.500a1.500 1.500 0 0 1 1.500 1.500v9M3 20.500h18M8.500 8h3M8.500 12h3M8.500 16h3"),
+  dashboard: p("M5.500 4h13A1.500 1.500 0 0 1 20 5.500v13a1.500 1.500 0 0 1-1.500 1.500h-13A1.500 1.500 0 0 1 4 18.500v-13A1.500 1.500 0 0 1 5.500 4ZM4 10h16M11 10v10"),
+  people: p("M9 11a3.200 3.200 0 1 0 0-6.400A3.200 3.200 0 0 0 9 11ZM3 19.500c0-3.200 2.600-5.200 6-5.200s6 2 6 5.200M15.500 5a3 3 0 0 1 0 5.800M17.500 14.600c2.100.6 3.500 2.300 3.500 4.900"),
+  path: p("M5.500 8a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM18.500 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM7.500 6H14a3 3 0 0 1 0 6h-4a3 3 0 0 0 0 6h6.500"),
+  calendar: p(
+    "M5.500 5.500h13A1.500 1.500 0 0 1 20 7v11.500a1.500 1.500 0 0 1-1.500 1.500h-13A1.500 1.500 0 0 1 4 18.500V7a1.500 1.500 0 0 1 1.500-1.500ZM8.500 3.500v4M15.500 3.500v4M4 10.500h16M9 15.200l2 2 4-4",
+  ),
+  recover: p("M5 12a7 7 0 1 0 2.200-5.100M5 4.500v4h4M12 8.500V12l2.500 2"),
+  forecast: p("M4 4.500v15h16M7.500 15.500l3.500-4 3 2.500 5-6.500M15.500 7.500H19V11"),
+  sunrise: p("M3.500 18.500h17M7 18.500a5 5 0 0 1 10 0M12 5v4.500M5.200 10.200l2 1.600M18.800 10.200l-2 1.600"),
+  truck: p("M3.500 6.500h10.500v10H3.500zM14 10h3.500l3 3.500v3H14M7.500 19a1.800 1.800 0 1 0 0-3.600 1.800 1.800 0 0 0 0 3.600ZM17 19a1.800 1.800 0 1 0 0-3.600 1.800 1.800 0 0 0 0 3.600Z"),
+  build: p("M4 20h16M6 20v-5h5v5M13 20v-9h5v9M8.500 15v-4h4.500M15.500 11V5M12.500 8l3-3 3 3"),
+  chat: p("M5.500 5h13A1.500 1.500 0 0 1 20 6.500v8a1.500 1.500 0 0 1-1.500 1.500H12l-4.500 4v-4h-2A1.500 1.500 0 0 1 4 14.500v-8A1.500 1.500 0 0 1 5.500 5ZM8 9h8M8 12.200h5"),
+  list: p("M4.500 6.500l1.400 1.400L8.500 5.200M4.500 12.500l1.400 1.400 2.600-2.700M4.500 18.500l1.400 1.400 2.600-2.700M12 6.800h8M12 12.800h8M12 18.800h8"),
+  pin: p("M12 20.500c4.300-4.200 6.500-7.500 6.500-10.500a6.500 6.500 0 1 0-13 0c0 3 2.200 6.300 6.500 10.500ZM12 12.300a2.300 2.300 0 1 0 0-4.600 2.300 2.300 0 0 0 0 4.600Z"),
+  fix: p("M14.500 6.500a4 4 0 0 1 5-1.200l-2.700 2.700 1.200 1.700 2.500-1.200a4 4 0 0 1-5.300 4.300L8.700 19.300a2 2 0 0 1-3-3L12.200 10a4 4 0 0 1 2.300-3.500Z"),
+  training: p("M12 5 2.500 9.500 12 14l9.500-4.500L12 5ZM6.500 11.500V16c1.500 1.600 3.300 2.400 5.500 2.400s4-.8 5.500-2.400v-4.500M21.500 9.500v5"),
+  leaf: p("M5 19c0-9 5-14 15-14 0 10-5 14-11 14a5 5 0 0 1-4-1.500M5 19c2-5 5.500-8 10-9.500"),
+  moon: p("M19.500 14.500A8 8 0 0 1 9.500 4.500a8 8 0 1 0 10 10Z"),
+  person: p("M12 11.500a3.700 3.700 0 1 0 0-7.400 3.700 3.700 0 0 0 0 7.400ZM5 20c0-3.500 3-5.700 7-5.700s7 2.200 7 5.700"),
+  permit: p(
+    "M6.500 3.500h11A1.500 1.500 0 0 1 19 5v8M5 5v14a1.500 1.500 0 0 0 1.500 1.500H11M5 5a1.500 1.500 0 0 1 1.500-1.500M8.500 8h7M8.500 11.500h4M16.500 19a2.700 2.700 0 1 0 0-5.400 2.700 2.700 0 0 0 0 5.400ZM15 18.600V22l1.500-1 1.500 1v-3.400",
+  ),
+  layers: p("M12 4 3.500 8.500 12 13l8.500-4.500L12 4ZM3.500 12.500 12 17l8.500-4.500M3.500 16.500 12 21l8.500-4.500"),
+  dollar: p(
+    "M12 20.500a8.500 8.500 0 1 0 0-17 8.500 8.500 0 0 0 0 17ZM14.800 9.200c-.5-.9-1.500-1.400-2.800-1.400-1.600 0-2.800.8-2.800 2.100 0 2.900 5.700 1.300 5.700 4.200 0 1.300-1.200 2.100-2.900 2.100-1.400 0-2.500-.5-3-1.500M12 6.300v1.500M12 16.200v1.500",
+  ),
+  bolt: p("M13 3.500 5.500 13.500H11l-1 7 8.500-10.500H13l0-6.500Z"),
+  gear: p("M12 15.200a3.200 3.200 0 1 0 0-6.400 3.200 3.200 0 0 0 0 6.400ZM12 3.500v2.800M12 17.700v2.800M3.500 12h2.800M17.700 12h2.800M6 6l2 2M16 16l2 2M6 18l2-2M16 8l2-2"),
+  terrain: p("M3 18.500h18M4.500 18.500 10 8l3.500 6 2-3 4 7.500M8.300 11.300l1.700 1.500 1.600-1.700"),
+  nodes: p("M4 5h6v5H4zM14 14h6v5h-6zM14 5h6v5h-6zM10 7.500h4M17 10v4M7 10v6.500h7"),
+  gauge: p("M4.500 17.500a8.500 8.500 0 1 1 15 0M12 14.500l3.500-5M12 16a1.500 1.500 0 1 0 0-3 1.500 1.500 0 0 0 0 3ZM6.500 12.500h1M16.500 12.500h1M12 7v1"),
+  key: p("M8 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM12 12h8.500M17 12v3.500M20.500 12v2.500"),
+  lock: p("M6.500 10.500h11A1.500 1.500 0 0 1 19 12v7a1.500 1.500 0 0 1-1.500 1.500h-11A1.500 1.500 0 0 1 5 19v-7a1.500 1.500 0 0 1 1.500-1.500ZM8 10.500V8a4 4 0 0 1 8 0v2.500M12 14.500v2"),
+  shield: p("M12 3.500 19 6v5.500c0 4.300-2.900 7.400-7 9-4.100-1.600-7-4.700-7-9V6l7-2.500ZM9 12l2.200 2.200L15.200 10"),
+  link: p("M10 14a4 4 0 0 0 5.700 0l3-3A4 4 0 0 0 13 5.300l-1.300 1.300M14 10a4 4 0 0 0-5.700 0l-3 3A4 4 0 0 0 11 18.700l1.300-1.300"),
+  data: p("M12 9.500c4 0 7-1.200 7-2.800S16 4 12 4 5 5.200 5 6.700s3 2.800 7 2.800ZM5 6.700V17.300C5 18.800 8 20 12 20s7-1.200 7-2.700V6.700M5 12c0 1.600 3 2.800 7 2.800s7-1.200 7-2.800"),
+  handoff: p("M4.500 12H15M11.500 8.500 15 12l-3.500 3.500M14 4.500h4A1.500 1.500 0 0 1 19.500 6v12a1.500 1.500 0 0 1-1.500 1.500h-4"),
+  clock: p("M12 20.500a8.500 8.500 0 1 0 0-17 8.500 8.500 0 0 0 0 17ZM12 7v5l3.500 2"),
+  walk: p("M12.500 6a1.700 1.700 0 1 0 0-3.400 1.700 1.700 0 0 0 0 3.400ZM8 13l1-4 3.500-1.500 2 3.500 3 1M12.500 8l-1.500 6 3 3 1 4.500M11 14l-1.500 4L7 21"),
+  coil: p(
+    "M6 4.500v15M18 4.500v15M6 7c3 0 3 3.300 0 3.300M6 10.300c3 0 3 3.400 0 3.400M6 13.700c3 0 3 3.300 0 3.300M18 7c-3 0-3 3.300 0 3.300M18 10.300c-3 0-3 3.400 0 3.400M18 13.700c-3 0-3 3.300 0 3.300M12 5v14",
+  ),
+  pie: p("M12 3.500a8.500 8.500 0 1 0 8.500 8.500H12V3.500ZM15.500 4a8.300 8.300 0 0 1 4.500 4.500h-4.500V4Z"),
+  tank: p("M5 7.500c0-1.700 3.100-3 7-3s7 1.300 7 3v9c0 1.700-3.100 3-7 3s-7-1.300-7-3v-9ZM5 7.500c0 1.700 3.100 3 7 3s7-1.300 7-3M8 14.500c1.300.5 2.600.7 4 .7s2.700-.2 4-.7"),
+};
+
+export type Branch = { label: string; icon: ReactNode };
+const b = (label: string, icon: keyof typeof I): Branch => ({ label, icon: I[icon] });
+
+export const BRANCHES: Record<string, Branch[]> = {
+  "owners-representative": [
+    b("Progress Verification", "clipcheck"),
+    b("Change Order Review", "change"),
+    b("Milestone Enforcement", "flag"),
+    b("Quality Inspection", "search"),
+    b("Leadership Reports", "report"),
+    b("Turnover Package", "package"),
+  ],
+  "project-management": [
+    b("Approved Baselines", "baseline"),
+    b("Variance Briefings", "alert"),
+    b("Requests for Proposals", "proposal"),
+    b("Program Management Office", "office"),
+    b("Portfolio Dashboards", "dashboard"),
+    b("Embedded Staff", "people"),
+  ],
+  "project-controls-scheduling": [
+    b("Critical Path Schedules", "path"),
+    b("One Master Schedule", "calendar"),
+    b("Recovery Options", "recover"),
+    b("Monthly Forecasts", "forecast"),
+    b("Pending Change Orders", "change"),
+    b("Portfolio Dashboards", "dashboard"),
+  ],
+  "construction-management": [
+    b("Daily Crew Alignment", "sunrise"),
+    b("Long-Lead Equipment", "truck"),
+    b("Constructability Reviews", "build"),
+    b("Change Order Checks", "change"),
+    b("RFIs and Submittals", "chat"),
+    b("Punch Lists", "list"),
+  ],
+  "safety-management": [
+    b("Site-Specific Plans", "pin"),
+    b("Regular Inspections", "search"),
+    b("Corrective Actions", "fix"),
+    b("Training and PPE", "training"),
+    b("Environmental Monitoring", "leaf"),
+    b("Night Shift Coverage", "moon"),
+  ],
+  "project-coordination": [
+    b("One Point of Contact", "person"),
+    b("Action Logs", "list"),
+    b("Permit Scheduling", "permit"),
+    b("Version-Controlled Drawings", "layers"),
+    b("Budget Tracking", "dollar"),
+    b("Trained Coordinators", "training"),
+  ],
+  "engineering-services": [
+    b("Electrical Review", "bolt"),
+    b("Mechanical Review", "gear"),
+    b("Civil Review", "terrain"),
+    b("Systems Integration", "nodes"),
+    b("Field Inspection", "search"),
+    b("Performance Testing", "gauge"),
+  ],
+  "technology-project-management": [
+    b("Decision Rights", "key"),
+    b("Deployment Schedule", "calendar"),
+    b("Cybersecurity Planning", "shield"),
+    b("Vendor Commitments", "link"),
+    b("Configuration Control", "data"),
+    b("Operations Handoff", "handoff"),
+  ],
+  "plant-outage-planning": [
+    b("Early Scope Freeze", "lock"),
+    b("Long-Lead Parts", "truck"),
+    b("Work Packages", "package"),
+    b("Master Outage Schedule", "calendar"),
+    b("Both-Shift Coverage", "clock"),
+    b("Daily Headcount Checks", "people"),
+  ],
+  "utility-interconnection-coordination": [
+    b("Utility Applications", "proposal"),
+    b("Protection Schemes", "shield"),
+    b("Shared Milestone Calendar", "calendar"),
+    b("Daily Field Walks", "walk"),
+    b("Transformer Sizing", "coil"),
+    b("Crew Scheduling", "people"),
+  ],
+  "power-plant-decommissioning": [
+    b("Final Site Condition", "terrain"),
+    b("Waste Stream Tracking", "truck"),
+    b("Tank and Pond Closure", "tank"),
+    b("Co-Owner Cost Shares", "pie"),
+    b("Demolition Safety", "shield"),
+    b("Board Briefings", "chat"),
+  ],
+};

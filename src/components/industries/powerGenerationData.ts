@@ -5,7 +5,7 @@ import type { ProjectRecord } from "./ProjectSections";
 export const POWER_GEN_RECORDS: ProjectRecord[] = [
   {
     id: "operate-heading",
-    image: { src: "/projects/power-generation/operate.jpg", alt: "An MWC field lead at a valve rack in a combined cycle plant" },
+    image: { src: "/projects/photos/turbine.jpg", alt: "Close view of turbine blades and the windings around them" },
     stage: "Operate",
     title: "Turbine Overhauls at a Supercritical Coal Plant",
     icon: "overhaul",
@@ -30,7 +30,7 @@ export const POWER_GEN_RECORDS: ProjectRecord[] = [
   },
   {
     id: "upgrade-heading",
-    image: { src: "/projects/power-generation/upgrade.jpg", alt: "Two MWC team members walking beside a heat recovery steam generator and its stacks" },
+    image: { src: "/projects/photos/combined-cycle.jpg", alt: "A combined cycle power plant lit up at dusk" },
     stage: "Upgrade",
     title: "Sustaining Capital at Two Combined Cycle Plants",
     icon: "combined",
@@ -52,7 +52,7 @@ export const POWER_GEN_RECORDS: ProjectRecord[] = [
   },
   {
     id: "close-heading",
-    image: { src: "/projects/power-generation/close.jpg", alt: "Two MWC leads checking a barricaded excavation at a plant" },
+    image: { src: "/projects/photos/ash-pond.jpg", alt: "Excavators at the edge of a pond under a cloudy sky" },
     stage: "Close",
     title: "Coal Ash Closure at Two Retiring Plants",
     icon: "ashpond",
@@ -66,7 +66,7 @@ export const POWER_GEN_RECORDS: ProjectRecord[] = [
       { term: "Result", text: "Extraction wells installed, dewatering underway, and standardized piping layouts that lower long-term maintenance cost" },
     ],
     workstreams: [
-      { label: "Project Management", href: "/services/project-program-management" },
+      { label: "Project Management", href: "/services/project-management" },
       { label: "Engineering Services", href: "/services/engineering-services" },
       { label: "Construction Management", href: "/services/construction-management" },
     ],
@@ -74,7 +74,7 @@ export const POWER_GEN_RECORDS: ProjectRecord[] = [
   },
   {
     id: "demolish-heading",
-    image: { src: "/projects/power-generation/demolish.jpg", alt: "An MWC lead walking a plant yard past its storage tanks" },
+    image: { src: "/projects/photos/demolition.jpg", alt: "A high-reach excavator taking down a row of concrete silos" },
     stage: "Demolish",
     title: "Independent Oversight of a Coal Plant Demolition",
     icon: "demolition",

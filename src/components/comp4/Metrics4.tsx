@@ -5,10 +5,10 @@ import { CountUpMetric } from "@/components/industries/CountUp";
 import { StickyBottom } from "@/components/industries/StickyBottom";
 
 const metrics = [
-  { value: "$220M", label: "Capital project value supported" },
-  { value: "132", label: "Project assignments completed" },
-  { value: "15", label: "Facilities supported" },
-  { value: "120+", label: "Combined years of relevant field experience" },
+  { value: "650+", label: "Utility projects led" },
+  { value: "$500M+", label: "In power plant projects managed" },
+  { value: "325", label: "Solar installations coordinated" },
+  { value: "150+", label: "Electric vehicle chargers delivered" },
 ];
 
 // "Project Experience and Performance", laid out as the industry pages' case

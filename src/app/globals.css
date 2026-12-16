@@ -16,6 +16,11 @@
   --u: calc(min(100cqw, 1440px) / 1440);
 }
 
+/* a desktop window tall enough to hold a pinned section whole */
+@custom-variant pin (@media (min-width: 1024px) and (min-height: 620px));
+/* pinned in a tall window: the cards turn to words over drawing, to fill it */
+@custom-variant pin-tall (@media (min-width: 1024px) and (min-height: 1000px));
+
 @theme inline {
   --color-bg: var(--color-bg);
   --color-fg: var(--color-fg);
@@ -56,6 +61,9 @@
 }
 @utility pl-u-* {
   padding-left: calc(var(--u) * --value(integer));
+}
+@utility gap-x-u-* {
+  column-gap: calc(var(--u) * --value(integer));
 }
 @utility gap-u-* {
   gap: calc(var(--u) * --value(integer));
@@ -154,7 +162,7 @@ body {
 }
 /* outlined buttons: a firmer edge than a hairline */
 .btn.border {
-  border-color: rgb(0 6 17 / 0.55);
+  border-color: rgb(0 20 64 / 0.5);
 }
 .btn:active {
   box-shadow: inset 0 1px 2px rgb(0 6 17 / 0.2);
@@ -625,6 +633,20 @@ body {
    (IndustryGraphic): pale gradient tops, darker sides, edges only hinted,
    lines in soft ink, sky gradient with grain where the Workstream acts. The
    gradients and grain are defined once in Workstreams.tsx (WsDefs). */
+@media (min-width: 1024px) and (min-height: 620px) {
+  /* in the pinned Workstreams the card sets the height, not the drawing */
+  .ws-figure,
+  .ws-figure > svg {
+    height: 100%;
+    max-height: 440px;
+  }
+}
+@media (min-width: 1024px) and (min-height: 1000px) {
+  .ws-figure,
+  .ws-figure > svg {
+    max-height: 760px;
+  }
+}
 .ws-figure > svg {
   filter: drop-shadow(10px 14px 12px rgb(27 33 64 / 0.12));
 }
@@ -682,4 +704,311 @@ body {
 .ws-figure > svg .ghost path {
   fill: none;
   stroke: rgb(42 46 58 / 0.12);
+}
+
+/* All Services hero hub (HeroHub.tsx): white tile and chips on the sky hero.
+   The chips size in em, so one font-size scales them whole. */
+.hub {
+  display: flex;
+  width: 100%;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  margin-top: clamp(16px, 4.2svh, 56px);
+}
+.hub-scene {
+  --t: clamp(54px, 9.5svh, 92px);
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(6px, 1.2svh, 14px) 36px;
+  width: 100%;
+  max-width: 540px;
+  margin-inline: auto;
+  font-size: 12px;
+}
+@media (min-width: 640px) {
+  .hub-scene {
+    --t: clamp(84px, 13svh, 148px);
+    row-gap: clamp(8px, 1.4svh, 18px);
+    font-size: 14px;
+  }
+}
+@media (min-width: 1024px) {
+  .hub {
+    position: relative;
+    min-height: 270px;
+  }
+  /* filled absolutely, so the size container has a definite height for cqh */
+  .hub-box {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    align-items: center;
+    container-type: size;
+  }
+  .hub-scene {
+    --t: clamp(100px, 34cqh, 244px);
+    display: block;
+    max-width: none;
+    height: min(100cqh, 590px, max(82cqh, 270px));
+    font-size: clamp(12px, min(2.9cqh, 1.15cqw), 17.5px);
+  }
+}
+.hub-tile-at {
+  position: relative;
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: var(--t);
+  height: var(--t);
+  margin-bottom: calc(10px + var(--t) * 0.12);
+}
+@media (min-width: 1024px) {
+  .hub-tile-at {
+    position: absolute;
+    top: calc(50% - var(--t) * 0.56);
+    left: calc(50% - var(--t) / 2);
+    margin: 0;
+  }
+}
+.hub-chip,
+.hub-icon {
+  border: 1px solid transparent;
+}
+/* a thick, matte slab seen head on and a touch from above: the face
+   (::after) with the slab's side (::before) showing below it. Both are
+   pseudo-elements because a stacking root's own background paints first */
+.hub-tile {
+  --d: calc(var(--t) * 0.12); /* the slab's thickness */
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  width: 100%;
+  height: 100%;
+  place-items: center;
+  border-radius: calc(var(--t) * 0.22);
+}
+.hub-tile::before,
+.hub-tile::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+.hub-tile::before {
+  bottom: calc(var(--d) * -1);
+  z-index: -2;
+  background:
+    linear-gradient(180deg, transparent calc(100% - var(--d) * 1.6), rgb(88 116 160 / 0.3) 100%),
+    linear-gradient(90deg, #a9b9d1 0%, #c9d5e6 14%, #d6dfec 50%, #c9d5e6 86%, #a9b9d1 100%);
+  box-shadow:
+    0 calc(var(--t) * 0.03) calc(var(--t) * 0.05) rgb(0 20 64 / 0.35),
+    0 calc(var(--t) * 0.16) calc(var(--t) * 0.26) calc(var(--t) * -0.04) rgb(0 20 64 / 0.5),
+    0 0 calc(var(--t) * 0.36) rgb(190 236 255 / 0.4);
+}
+/* the face rolls over into the side: a lit rim, then a faint turn */
+.hub-tile::after {
+  z-index: -1;
+  background: linear-gradient(180deg, #ffffff 0%, #f8fafd 55%, #eff3f9 100%);
+  box-shadow:
+    inset 0 calc(var(--t) * -0.012) calc(var(--t) * 0.012) #ffffff,
+    inset 0 calc(var(--t) * -0.05) calc(var(--t) * 0.05) rgb(150 172 204 / 0.16),
+    0 1px 1px rgb(255 255 255 / 0.9);
+}
+.hub-chip {
+  --hub-fade: 170ms;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  height: 100%;
+  min-height: 3.5em;
+  align-items: center;
+  gap: 0.85em;
+  padding: 0.4em 1.35em 0.4em 0.45em;
+  border-radius: 1em;
+  background:
+    linear-gradient(180deg, #ffffff 0%, #f1f5fb 100%) padding-box,
+    linear-gradient(165deg, #ffffff 0%, #dfe8f4 100%) border-box;
+  box-shadow: 0 0.7em 1.4em -0.5em rgb(0 20 64 / 0.45);
+  color: var(--color-fg);
+  line-height: 1.2;
+  font-weight: 500;
+  text-align: left;
+}
+/* the lit face, faded over the resting one */
+.hub-chip::before,
+.hub-icon::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  border: 1px solid transparent;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity var(--hub-fade) linear;
+}
+.hub-chip::before {
+  background:
+    radial-gradient(95% 200% at 12% 50%, #a9dcfb 0%, #dcf1fe 50%, #ffffff 100%) padding-box,
+    linear-gradient(165deg, #ffffff 0%, #ffffff 100%) border-box;
+  box-shadow:
+    0 0 0 0.2em rgb(255 255 255 / 0.4),
+    0 0 2em 0.25em rgb(226 246 255 / 0.85);
+}
+.hub-icon {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  width: 2.5em;
+  height: 2.5em;
+  flex-shrink: 0;
+  place-items: center;
+  border-radius: 0.8em;
+  background:
+    linear-gradient(180deg, #ffffff 0%, #e9eff8 100%) padding-box,
+    linear-gradient(180deg, #dbe4f0 0%, #c3d0e2 100%) border-box;
+  color: var(--color-navy);
+  transition: color var(--hub-fade) linear;
+}
+.hub-icon::before {
+  background:
+    linear-gradient(180deg, var(--color-navy) 0%, var(--color-sky) 120%) padding-box,
+    linear-gradient(180deg, #2f62b8 0%, #6cc3f5 100%) border-box;
+}
+.hub-icon svg {
+  width: 1.3em;
+  height: 1.3em;
+}
+.hub-chip[data-lit],
+a.hub-chip:hover,
+.hub-chip:focus-visible {
+  --hub-fade: 40ms;
+}
+.hub-chip:is([data-lit], a:hover, :focus-visible) .hub-icon {
+  color: #fff;
+}
+.hub-chip:is([data-lit], a:hover, :focus-visible)::before,
+.hub-chip:is([data-lit], a:hover, :focus-visible) .hub-icon::before {
+  opacity: 1;
+}
+/* the menu picture's icons: each opens into a pill with its name when lit.
+   The type is small because the camera is in close by then */
+.hub-pill {
+  --hub-fade: 170ms;
+  position: absolute;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  border-radius: 0.8em;
+  background: linear-gradient(180deg, #ffffff 0%, #f1f5fb 100%);
+  box-shadow: 0 0.4em 0.9em -0.25em rgb(0 20 64 / 0.45);
+  transition:
+    opacity var(--duration-base) ease,
+    box-shadow var(--duration-base) ease;
+}
+.hub-pill[data-grow="both"] {
+  transform: translateX(-50%);
+}
+.hub-pill[data-lit] {
+  z-index: 2;
+  box-shadow:
+    0 0 0 0.16em rgb(255 255 255 / 0.4),
+    0 0 1.5em 0.1em rgb(226 246 255 / 0.8);
+}
+.hub-pill[data-lit] .hub-icon {
+  color: #fff;
+}
+.hub-pill[data-lit] .hub-icon::before {
+  opacity: 1;
+}
+.hub-pill-name {
+  width: 0;
+  overflow: hidden;
+  color: var(--color-fg);
+  opacity: 0;
+  transition:
+    width var(--duration-slow) ease-in-out,
+    opacity var(--duration-base) ease;
+}
+.hub-pill-name > span {
+  display: block;
+  width: max-content;
+  padding-inline: 0.95em 1.3em;
+  font-size: 0.6em;
+  line-height: 1.2;
+  font-weight: 500;
+  white-space: nowrap;
+}
+/* long names take two lines, to stay in the frame */
+.hub-pill-name > span[data-long] {
+  width: 14em;
+  white-space: normal;
+}
+/* --w: the name's own width, measured */
+.hub-pill[data-lit] .hub-pill-name {
+  width: var(--w);
+  opacity: 1;
+  transition-delay: 0.38s;
+  transition-duration: 0.62s;
+}
+/* a service page's hub: the tile carries the service's icon and name, so it
+   is larger than the logo tile */
+.hub-service .hub-scene {
+  --t: clamp(112px, 17svh, 136px);
+}
+@media (min-width: 640px) {
+  .hub-service .hub-scene {
+    --t: clamp(128px, 18svh, 168px);
+  }
+}
+@media (min-width: 1024px) {
+  .hub-service .hub-scene {
+    --t: clamp(128px, 42cqh, 244px);
+  }
+}
+.hub-service-face {
+  display: grid;
+  width: 100%;
+  justify-items: center;
+  gap: calc(var(--t) * 0.06);
+  padding-inline: calc(var(--t) * 0.07);
+  color: var(--color-navy);
+  font-family: var(--font-display);
+  font-size: calc(var(--t) * 0.098);
+  line-height: 1.14;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  text-align: center;
+  text-wrap: balance;
+}
+.hub-service-face svg {
+  width: calc(var(--t) * 0.3);
+  height: calc(var(--t) * 0.3);
+  color: var(--color-sky);
+}
+.hub-chip:focus-visible {
+  outline: 2px solid var(--color-bg);
+  outline-offset: 3px;
+}
+@media (min-width: 1024px) {
+  .hub-chip {
+    white-space: nowrap;
+  }
+}
+@media (max-width: 639px) {
+  .hub-scene {
+    column-gap: 28px;
+  }
+  .hub-tile-at {
+    margin-bottom: calc(2px + var(--t) * 0.12);
+  }
+  .hub-chip {
+    min-height: 3.2em;
+    gap: 0.55em;
+    padding-right: 0.4em;
+  }
+  .hub-icon {
+    width: 2.2em;
+    height: 2.2em;
+  }
 }

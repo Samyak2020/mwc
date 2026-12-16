@@ -119,7 +119,7 @@ export default function GovernmentPage() {
                 {
                   lead: "Project and Program Management",
                   text: "Action logs, change summaries and board-ready reporting support multi-agency programs.",
-                  href: "/services/project-program-management",
+                  href: "/services/project-management",
                 },
               ],
             },

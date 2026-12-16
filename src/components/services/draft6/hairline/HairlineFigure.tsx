@@ -24,7 +24,22 @@ type Kernel = {
   mk(tag: string, attrs: Record<string, string>, parent: Element): SVGSVGElement;
 };
 
-export type FigureName = "contract" | "baseline" | "schedule" | "floors" | "lockout" | "docket" | "review" | "cutover";
+/** the All Services Workstreams' figures */
+type WorkstreamFigure = "contract" | "baseline" | "schedule" | "floors" | "lockout" | "docket" | "review" | "cutover";
+/** the service pages' own, one per page (../../page/figures) */
+export type ScopeFigure =
+  | "milestones"
+  | "budget"
+  | "balance"
+  | "shifts"
+  | "hardhats"
+  | "logbook"
+  | "disciplines"
+  | "handover"
+  | "turbine"
+  | "energize"
+  | "closure";
+export type FigureName = WorkstreamFigure | ScopeFigure;
 
 const FIGURES: Record<FigureName, () => Promise<unknown>> = {
   contract: () => import("./figures/contract.js"),
@@ -35,6 +50,17 @@ const FIGURES: Record<FigureName, () => Promise<unknown>> = {
   docket: () => import("./figures/docket.js"),
   review: () => import("./figures/review.js"),
   cutover: () => import("./figures/cutover.js"),
+  milestones: () => import("../../page/figures/milestones.js"),
+  budget: () => import("../../page/figures/budget.js"),
+  balance: () => import("../../page/figures/balance.js"),
+  shifts: () => import("../../page/figures/shifts.js"),
+  hardhats: () => import("../../page/figures/hardhats.js"),
+  logbook: () => import("../../page/figures/logbook.js"),
+  disciplines: () => import("../../page/figures/disciplines.js"),
+  handover: () => import("../../page/figures/handover.js"),
+  turbine: () => import("../../page/figures/turbine.js"),
+  energize: () => import("../../page/figures/energize.js"),
+  closure: () => import("../../page/figures/closure.js"),
 };
 
 const registry = new Map<string, Figure>();

@@ -65,6 +65,7 @@ export default function UtilitiesPage() {
 
         <CaseStudy
           id="case-heading"
+          photo="/industries/utilities-photo.jpg"
           heading={["90% of Authorized", "Capital Delivered"]}
           body={[
             "An electric utility’s customer programs group had a manager, a supervisor and one coordinator, with no project schedules or project-level cost control. Commission-mandated charging, solar and distributed energy programs were falling behind, and budgets sat largely unspent by October. MWC stood up a program management office across hundreds of projects and taught the client team to run accruals. Construction managers verified field work through daily logs in Procore.",
@@ -146,7 +147,7 @@ export default function UtilitiesPage() {
                 {
                   lead: "Project and Program Management",
                   text: "A program management office reports scope, cost, schedule and risk across every project in the portfolio.",
-                  href: "/services/project-program-management",
+                  href: "/services/project-management",
                 },
               ],
             },

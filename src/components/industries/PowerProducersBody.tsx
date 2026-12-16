@@ -65,6 +65,7 @@ export function PowerProducersBody() {
 
     <CaseStudy
       id="case-heading"
+      photo="/industries/power-producers-photo.jpg"
       heading={["17 Projects, 2 Acquired Plants,", "1 Owner’s Representative"]}
       body={[
         "After acquiring two combined cycle plants, a North American independent power producer had more sustaining capital work than its staff could manage. The large engineering firm it had used before was seldom in the field. MWC took over scope development, estimating, engineering management, bids and field construction management for turbine uprates, generator and controls upgrades, fire protection and water treatment projects.",
@@ -116,7 +117,7 @@ export function PowerProducersBody() {
             {
               lead: "Project and Program Management",
               text: "Portfolio dashboards show budget, commitments and variances across plants for asset managers and investment committees.",
-              href: "/services/project-program-management",
+              href: "/services/project-management",
             },
             {
               lead: "Utility and Interconnection Coordination",

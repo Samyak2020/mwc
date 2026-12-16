@@ -32,7 +32,7 @@ function Split({ id, heading, intro, children, className = "", spacing = "pt-24 
 export function Draft6Letter() {
   const l = c.letter;
   return (
-    <Split id="d6-letter" heading={l.heading} spacing="pt-32 lg:pt-u-224">
+    <Split id="d6-letter" heading={l.heading} spacing="pt-24 lg:pt-u-160">
       <div className="flex max-w-[62ch] flex-col gap-6 text-[18px] leading-[1.6] text-fg/80 lg:fs-u-19">
         {l.paragraphs.map((p, i) => (
           <Rise as="p" key={p} order={i}>

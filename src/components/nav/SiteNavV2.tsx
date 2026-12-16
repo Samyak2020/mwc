@@ -142,7 +142,7 @@ export function SiteNavV2() {
   const current =
     "relative after:absolute after:inset-x-3 after:-bottom-[7px] after:h-[2px] after:bg-current";
   const pill =
-    "flex h-[30px] items-center gap-1.5 px-3 text-base leading-none font-medium tracking-[0.005em] whitespace-nowrap transition-colors duration-[var(--duration-fast)] hover:bg-current/10 focus-visible:bg-current/10";
+    "flex h-[30px] items-center gap-1.5 px-3 text-base leading-none font-medium tracking-[0.005em] whitespace-nowrap transition-[background-color] duration-[var(--duration-fast)] hover:bg-current/10 focus-visible:bg-current/10";
 
   return (
     <>

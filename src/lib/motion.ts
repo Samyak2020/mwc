@@ -106,10 +106,32 @@ export const navMenu = {
   panel: { duration: 0.45, ease: [0.22, 1, 0.36, 1] as const },
   content: { duration: 0.3, ease: [0.22, 1, 0.36, 1] as const },
   build: { stepDelay: 0.07, draw: 0.45, fill: 0.3 },
+  // Services picture: an unhurried camera. It waits for the pointer to settle on
+  // a service, then glides in on it as its line runs out and its icon opens into
+  // a pill; it pulls back slower still. Critically damped springs: they start
+  // and stop softly, never overshoot, and a change of mind mid-move bends the
+  // path instead of restarting it.
+  service: {
+    settle: 140, // ms on one link before the camera follows
+    rest: 200, // ms off the links before it pulls back
+    zoom: 1.5,
+    fade: 0.8, // s, the photos cross-fading behind the hub
+    in: { type: "spring", stiffness: 22, damping: 9.4, mass: 1, restDelta: 0.001 } as const,
+    out: { type: "spring", stiffness: 14, damping: 7.5, mass: 1, restDelta: 0.001 } as const,
+    line: { duration: 0.85, delay: 0.12, ease: [0.45, 0, 0.2, 1] as const },
+  },
+  // Projects picture: photos cross-fade and settle, the result rises over them
+  project: {
+    photo: { scale: 1.06, transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] as const } },
+    text: { rise: 12, in: { duration: 0.45, ease: [0.22, 1, 0.36, 1] as const, delay: 0.08 }, out: { duration: 0.12, ease: "linear" as const } },
+  },
 } as const;
 
 // Page transition (after podiumautomation.com): sky then navy layers slide
 // up over the page, 0.15s apart; the navy layer lifts off the new page.
+// Service pages: the photo coming out of its motion blur as it scrolls in
+export const focusIn = { duration: 1.2, ease: [0.22, 1, 0.36, 1] as const, delay: 0.15 } as const;
+
 export const pageTransition = {
   // podiumautomation.com: layers slide up one after another (ease in) to
   // cover; the top layer slides off the top (ease out) as the page rises
@@ -249,4 +271,29 @@ export const industryHero = {
 // Industry page layer stack: clicking a rail stop glides to that step (s).
 export const layerStack = {
   jump: 1.1,
+} as const;
+
+// All Services hero hub (after the client's recording, slowed and thinned out
+// on request): about three beams at a time leave the tile out of step and take
+// the same time to reach a chip whatever the distance; the chip snaps alight, holds, then fades (--hub-fade in CSS).
+export const heroHub = {
+  startDelay: 1.1, // s, once the hub has built in
+  lit: 0.45, // s a chip stays alight
+  beam: {
+    travel: 1.9, // s from tile to chip
+    every: [0.5, 0.72] as const, // s between departures
+    most: 3, // beams travelling at once
+    rest: 2.7, // s from one departure before the same line can fire again
+    tail: { share: 0.34, min: 36, max: 96 }, // px of trail behind the head
+  },
+} as const;
+
+// Project heroes' sky (RisingSky), in shares of the screen's height.
+export const risingSky = {
+  from: 0.3, // the navy holds this far down on arrival
+  below: 0.55, // the fade ends this far under the sky's own foot, then climbs to it
+  depth: 0.7, // its length once it has climbed
+  bow: [0.1, 0.32] as const, // how far the bands' ends ride above their middle, on arrival and climbed
+  bowMax: 0.26, // of the width, for narrow screens
+  lift: 0.4, // px it goes on climbing per px scrolled
 } as const;

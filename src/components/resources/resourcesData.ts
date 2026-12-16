@@ -50,7 +50,7 @@ export const resources: Resource[] = [
     category: "Case Studies",
     date: "October 28, 2026",
     meta: "Case study",
-    image: "/comp4v2/ind-utilities.png",
+    image: "/resources/substation-upgrade-photo.jpg",
   },
   {
     title:
@@ -89,7 +89,7 @@ export const resources: Resource[] = [
     category: "Case Studies",
     date: "September 23, 2026",
     meta: "Case study",
-    image: "/comp4v2/ind-government.png",
+    image: "/resources/spillway-gates-photo.jpg",
   },
   {
     title: "What Construction Firms Need to Know Before Entering Utility Work",
@@ -108,7 +108,7 @@ export const resources: Resource[] = [
     category: "Capability Statements",
     date: "September 9, 2026",
     meta: "PDF · 2 pages",
-    image: "/comp4v2/ind-oil.png",
+    image: "/resources/capability-oil-gas-photo.jpg",
   },
   {
     title: "Change Order Review Workflow",
@@ -117,7 +117,7 @@ export const resources: Resource[] = [
     category: "Workflows",
     date: "August 26, 2026",
     meta: "Workflow",
-    image: "/about-v2/ws-decom.png",
+    image: "/resources/change-orders-photo.jpg",
   },
   {
     title: "How Project Leaders Keep Construction Teams Aligned",
@@ -137,7 +137,7 @@ export const resources: Resource[] = [
     category: "Brochure",
     date: "August 12, 2026",
     meta: "PDF · 8 pages",
-    image: "/comp4v2/ind-commercial.png",
+    image: "/resources/industrial-services-photo.jpg",
   },
   {
     title: "How to Read a Project Schedule as an Owner",

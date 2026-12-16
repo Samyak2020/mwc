@@ -1,15 +1,19 @@
 "use client";
 
 import { AnimatePresence, motion } from "motion/react";
-import { useState } from "react";
-import { Texture } from "@/components/ui/Texture";
+import { useRef, useState } from "react";
 import { IndustryGraphic } from "./IndustryGraphic";
+import { CompanyPreview } from "./CompanyPreview";
+import { ProjectPreview } from "./ProjectPreview";
+import { ServicePreview } from "./ServicePreview";
 import { duration, ease, navMenu } from "@/lib/motion";
 import { Arrow } from "@/components/ui/Arrow";
 
 // Nav dropdowns (layout after maisa.ai): column labels in 50% ink, large
-// links, and a picture on the right — a live line drawing for Industries, a
-// placeholder for Services until imagery is chosen.
+// links, and a picture on the right — a live line drawing for Industries, the
+// hovered service's hero photo and hub for Services (ServicePreview), the
+// project's hero photo and standout result for Projects (ProjectPreview), and
+// the contact photo with a way to get in touch for Company (CompanyPreview).
 
 import {
   companyGroups,
@@ -138,11 +142,22 @@ function LinksPanel({
   groups,
   viewAll,
   widths,
+  picture,
 }: {
   groups: Group[];
   viewAll?: [string, string];
   widths: number[];
+  /** draws the link being pointed at (null: none) */
+  picture: (href: string | null) => React.ReactNode;
 }) {
+  const [hover, setHover] = useState<string | null>(null);
+  // leaving waits a moment, so crossing between links doesn't pull back
+  const timer = useRef(0);
+  const point = (href: string | null) => {
+    window.clearTimeout(timer.current);
+    if (href) setHover(href);
+    else timer.current = window.setTimeout(() => setHover(null), navMenu.service.rest);
+  };
   return (
     <div className="flex">
       {groups.map((g, gi) => (
@@ -155,7 +170,7 @@ function LinksPanel({
           <ul className="flex flex-col" style={{ width: widths[gi] }}>
             {g.links.map((l) => (
               <li key={l.href} className="border-b border-fg/10 last:border-b-0">
-                <a href={l.href} className={linkCls}>
+                <a href={l.href} className={linkCls} onPointerEnter={() => point(l.href)} onPointerLeave={() => point(null)} onFocus={() => point(l.href)} onBlur={() => point(null)}>
                   {l.label}
                   <Chev />
                 </a>
@@ -169,13 +184,7 @@ function LinksPanel({
           )}
         </Column>
       ))}
-      {/* image placeholder until imagery is chosen */}
-      <div
-        aria-hidden
-        className="relative m-2 min-h-[240px] w-[300px] shrink-0 overflow-hidden rounded-[2px] bg-[#e3e9f2]"
-      >
-        <Texture opacity={0.25} />
-      </div>
+      {picture(hover)}
     </div>
   );
 }
@@ -208,16 +217,18 @@ export function MenuContent({ menu }: { menu: MenuKey }) {
           <LinksPanel
             groups={serviceGroups}
             viewAll={["/all-services", "View All Services"]}
-            widths={[304, 304]}
+            widths={[280, 280]}
+            picture={(href) => <ServicePreview href={href} />}
           />
         ) : menu === "projects" ? (
           <LinksPanel
             groups={projectGroups}
             viewAll={["/projects", "View all projects"]}
             widths={[340]}
+            picture={(href) => <ProjectPreview href={href} />}
           />
         ) : (
-          <LinksPanel groups={companyGroups} widths={[200]} />
+          <LinksPanel groups={companyGroups} widths={[200]} picture={() => <CompanyPreview />} />
         )}
       </motion.div>
     </AnimatePresence>

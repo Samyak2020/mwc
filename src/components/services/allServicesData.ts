@@ -36,7 +36,7 @@ export const allServices = {
       "MWC combines experienced project professionals, field oversight and integrated project controls in one team. Eight Workstreams organize that work, each with defined procedures, templates and reports. Your project uses the ones it needs, and they fit together by design, whether you have an established project management office or are building one.",
     items: [
       { lead: "Owner’s Representative", text: "Contractor progress, pay applications, change orders and quality are verified against the contract on your behalf, from bid through closeout.", href: "/services/owners-representative" },
-      { lead: "Project Management", text: "Scope, budget, risks and decisions are managed against approved baselines, with leadership briefed on variances and options before they become problems.", href: "/services/project-program-management" },
+      { lead: "Project Management", text: "Scope, budget, risks and decisions are managed against approved baselines, with leadership briefed on variances and options before they become problems.", href: "/services/project-management" },
       { lead: "Project Scheduling", text: "Baseline schedules are built around the critical path and integrated with cost, then updated on a fixed cycle with recovery options when activities slip.", href: "/services/project-controls-scheduling" },
       { lead: "Construction Management", text: "Daily field oversight tracks contractor progress, quality, inspections and documentation through turnover.", href: "/services/construction-management" },
       { lead: "Safety Management", text: "Site-specific safety plans and contractor safety requirements are enforced across every contractor on site.", href: "/services/safety-management" },

@@ -358,7 +358,7 @@ export function CaseStudy({
   body,
   metrics,
   link,
-  photo = "/comp2/ind-utilities-hd.jpg",
+  photo,
   band,
 }: {
   id: string;
@@ -366,7 +366,7 @@ export function CaseStudy({
   body: string[];
   metrics: Metric[];
   link: { label: string; href: string } | { label: string; href: string }[];
-  photo?: string;
+  photo: string;
   /** phrases for a scrolling band up the photo's edge */
   band?: string[];
 }) {

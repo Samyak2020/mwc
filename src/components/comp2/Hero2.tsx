@@ -84,7 +84,7 @@ export function Hero2({
             <Line className="block">High-Risk Capital</Line>
             <Line className="block">Projects</Line>
           </RevealHeading>
-          <FadeIn delay={heroSequence.chromeDelay} className="mt-6 flex max-w-[551px] flex-col items-start gap-[30px]">
+          <FadeIn delay={heroSequence.chromeDelay} className="mt-6 flex max-w-[680px] lg:max-w-none flex-col items-start gap-[30px]">
             <p className="text-xl leading-[1.1] sm:text-2xl lg:fs-u-24">{description}</p>
             <a
               href="/contact"

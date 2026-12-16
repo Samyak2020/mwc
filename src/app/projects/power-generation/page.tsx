@@ -12,8 +12,9 @@ export const metadata: Metadata = {
 
 // Projects: Power Generation (copy: "MWC Website Content 2"), laid out as an
 // editorial story after letsgrowcanada.ca's story pages.
-// Copy is the doc's, word for word and in its order. Photographs are from
-// MWC's field library (an SRP Phoenix West plant visit), not these projects.
+// Copy is the doc's, word for word and in its order. The hero is from
+// MWC's field library (an SRP Phoenix West plant visit); the record photographs
+// are stock (Unsplash), not these projects.
 export default function PowerGenerationPage() {
   return (
     <>

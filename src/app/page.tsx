@@ -26,7 +26,7 @@ export default function Home() {
     <>
       <SiteNav v2 />
       <main>
-        <Hero2 left description="The experience to run complex capital projects." />
+        <Hero2 left description="Veteran-led teams delivering safely, on time and within budget" />
         <IndustryPanels />
         <FieldJourney soft intro />
         <Metrics4 />

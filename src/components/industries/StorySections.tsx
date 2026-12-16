@@ -8,6 +8,7 @@ import { RevealHeading, Line } from "@/components/motion/LineReveal";
 import { Rise } from "@/components/motion/Rise";
 import { Arrow } from "@/components/ui/Arrow";
 import { Band } from "@/components/about/Band";
+import { RisingSky } from "./RisingSky";
 import { ServiceTabs } from "./ServiceTabs";
 import type { ProjectRecord } from "./ProjectSections";
 
@@ -30,54 +31,34 @@ const bodyCol = "lg:col-span-8 lg:col-start-4";
 
 /* ------------------------------------------------------------------ hero */
 
-// The hero's sky (after the reference's red-to-black fade): the primary navy
-// holds through the title, eases into the sky blue (#2089d8), then into the
-// white page. Eased stops, so neither change shows a band. The gradient is
-// lifted as the hero scrolls away, so the light rises toward the title.
-const EASE = [0.04, 0.13, 0.28, 0.47, 0.67, 0.84, 0.96, 1];
-const leg = (from: string, to: string, start: number, end: number) =>
-  EASE.map((t, i) => `color-mix(in srgb, ${from}, ${to} ${Math.round(t * 100)}%) ${(start + ((end - start) * (i + 1)) / EASE.length).toFixed(1)}%`);
-/** the hero sky, its changes lifted by `up` percent as the page scrolls */
-const skyFade = (up: number) => {
-  const n = 52 - up, k = 76 - up, w = 96 - up;
-  return `linear-gradient(to bottom, ${[
-    "var(--color-navy) 0%",
-    `var(--color-navy) ${n}%`,
-    ...leg("var(--color-navy)", "var(--color-sky)", n, k),
-    ...leg("var(--color-sky)", "var(--color-bg)", k, w),
-    "var(--color-bg) 100%",
-  ].join(", ")})`;
-};
-
+// The title over one large photo, on a sky that rises with the scroll
+// (RisingSky). Title and photo take at least a screen, so the colour fills the
+// window on arrival and the photo grows in a tall one. The sky runs on a little
+// behind the introduction, so it can dissolve without holding the words back.
 export function StoryHero({
   title,
   image,
   band,
 }: {
   title: string[];
-  image?: { src: string; alt: string };
+  /** focus: the part of the photo to keep in frame when a phone crops its sides */
+  image?: { src: string; alt: string; focus?: string };
   /** phrases for the scrolling sky band along the foot of the photo, drawn from the page */
   band?: string[];
 }) {
   const ref = useRef<HTMLDivElement>(null);
-  const hero = useRef<HTMLElement>(null);
   const reduce = useReducedMotion();
-  // the sky slides up through the hero as it scrolls away
-  const { scrollYProgress: away } = useScroll({ target: hero, offset: ["start start", "end start"] });
-  const sky = useTransform(away, (p) => skyFade(reduce ? 0 : Math.min(p, 1) * 28));
   // the image opens out a little as it rises toward the top of the screen
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "start 20%"] });
   const scale = useTransform(scrollYProgress, [0, 1], [reduce ? 1 : 0.94, 1]);
   return (
-    <motion.header
-      ref={hero}
+    <header
       data-hero
-      data-nav-theme="dark"
-      data-nav-clear=""
-      className="relative pb-16 text-bg lg:pb-u-56"
-      style={{ backgroundImage: sky }}
+      className="relative isolate pb-[12svh] text-bg"
     >
-      <div className="shell pt-36 lg:pt-[calc(var(--u)*190)]">
+      <RisingSky />
+      <div data-nav-theme="dark" data-nav-clear="" className="flex min-h-svh flex-col pb-10 lg:pb-u-40">
+      <div className="shell w-full pt-36 lg:pt-[calc(var(--u)*190)]">
         <RevealHeading as="h1" trigger="load" className="display text-[38px] sm:text-[52px] lg:fs-u-64">
           {title.map((l) => (
             <Line key={l} className="block">
@@ -86,15 +67,14 @@ export function StoryHero({
           ))}
         </RevealHeading>
       </div>
-      {/* the image sits in the fade, the colour giving way to the page around it */}
-      <div className="relative mt-12 lg:mt-u-72">
-        <div ref={ref} className="shell relative">
+      <div className="relative mt-12 flex grow flex-col lg:mt-u-72">
+        <div ref={ref} className="shell relative flex w-full grow flex-col">
           <motion.div
             style={{ scale }}
-            className="relative aspect-[4/3] overflow-hidden rounded-[4px] bg-[#e6e9ee] sm:aspect-[16/9]"
+            className="relative aspect-[4/3] w-full grow overflow-hidden rounded-[4px] bg-[#e6e9ee] sm:aspect-[16/9]"
           >
             {image ? (
-              <Image src={image.src} alt={image.alt} fill priority sizes="100vw" className="object-cover" />
+              <Image src={image.src} alt={image.alt} fill priority sizes="100vw" className="object-cover" style={{ objectPosition: image.focus }} />
             ) : (
               <>
                 {/* placeholder until the photograph is supplied */}
@@ -109,11 +89,12 @@ export function StoryHero({
               </>
             )}
             {/* the page's phrases running along the foot of the photo, as on About */}
-            {band && <Band phrases={band} className="absolute inset-x-0 bottom-0 h-8" />}
+            {band && <Band phrases={band} className="absolute inset-x-0 bottom-0 h-8 bg-navy!" />}
           </motion.div>
         </div>
       </div>
-    </motion.header>
+      </div>
+    </header>
   );
 }
 
@@ -122,7 +103,7 @@ export function StoryHero({
 // The page's opening paragraph, whole and set large in the content columns.
 export function StoryIntro({ text }: { text: string }) {
   return (
-    <section data-nav-theme="light" aria-label="Introduction" className="shell pt-20 text-fg lg:pt-u-120">
+    <section data-nav-theme="light" aria-label="Introduction" className="relative shell pt-2 text-fg lg:pt-u-24">
       <div className={grid}>
         <Rise as="p" className={`${bodyCol} text-[24px] leading-[1.3] font-semibold tracking-[-0.015em] lg:fs-u-36`}>
           {text}

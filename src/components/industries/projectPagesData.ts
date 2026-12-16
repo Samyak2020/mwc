@@ -23,7 +23,7 @@ export const SOLAR_RECORDS: ProjectRecord[] = [
       { term: "Result", text: "Permitting cut from three months to 30 to 45 days" },
     ],
     workstreams: [
-      { label: "Project Management", href: "/services/project-program-management" },
+      { label: "Project Management", href: "/services/project-management" },
       { label: "Project Coordination", href: "/services/project-coordination" },
       { label: "Construction Management", href: "/services/construction-management" },
     ],
@@ -53,7 +53,7 @@ export const SOLAR_RECORDS: ProjectRecord[] = [
 export const TD_RECORDS: ProjectRecord[] = [
   {
     id: "service-coordination-heading",
-    image: { src: "/projects/records/service-coordination.jpg", alt: "Two MWC leads talking through a project" },
+    image: { src: "/projects/photos/linemen.jpg", alt: "Two line workers in bucket lifts working at a utility pole" },
     band: ["Service Coordination","35,000 Meters a Year","Senior Coordination","Training and Quality Review","Requests in 6 to 8 Weeks"],
     stage: "Project Record",
     title: "Service Coordination During a Construction Boom",
@@ -75,7 +75,7 @@ export const TD_RECORDS: ProjectRecord[] = [
     ],
     workstreams: [
       { label: "Project Coordination", href: "/services/project-coordination" },
-      { label: "Project Management", href: "/services/project-program-management" },
+      { label: "Project Management", href: "/services/project-management" },
     ],
     link: { label: "Read the Case Study", href: "/resources/after-action-reports/service-coordination-backlog" },
   },
@@ -84,7 +84,7 @@ export const TD_RECORDS: ProjectRecord[] = [
 export const EV_RECORDS: ProjectRecord[] = [
   {
     id: "charging-programs-heading",
-    image: { src: "/projects/records/charging-programs.jpg", alt: "MWC leads planning a program at a board of sticky notes" },
+    image: { src: "/projects/photos/charging.jpg", alt: "Two people talking at a charging station as one plugs in a car" },
     band: ["Level 2 Charging","Direct Current Fast Charging","Residential Battery Storage","Distributed Energy","Long-Range Forecast"],
     stage: "Project Record",
     title: "Utility Charging and Distributed Energy Programs",
@@ -102,7 +102,7 @@ export const EV_RECORDS: ProjectRecord[] = [
       { term: "Result", text: "The utility relies on MWC to drive its long-range program forecast, with the program running since 2018." },
     ],
     workstreams: [
-      { label: "Project Management", href: "/services/project-program-management" },
+      { label: "Project Management", href: "/services/project-management" },
       { label: "Project Scheduling", href: "/services/project-controls-scheduling" },
       { label: "Construction Management", href: "/services/construction-management" },
       { label: "Project Coordination", href: "/services/project-coordination" },
@@ -114,7 +114,7 @@ export const EV_RECORDS: ProjectRecord[] = [
 export const MICROGRID_RECORDS: ProjectRecord[] = [
   {
     id: "critical-microgrid-heading",
-    image: { src: "/projects/records/critical-microgrid.jpg", alt: "An MWC lead briefing a project team" },
+    image: { src: "/projects/photos/wastewater.jpg", alt: "Aerial view of two round tanks at a wastewater treatment plant" },
     band: ["Dual-Feed Microgrid","New Switchgear","Backup Generation","Wastewater Treatment","Critical Infrastructure"],
     stage: "Project Record",
     title: "Critical Infrastructure Microgrid",
@@ -126,7 +126,7 @@ export const MICROGRID_RECORDS: ProjectRecord[] = [
       { term: "Result", text: "Critical infrastructure resiliency for the treatment system, which stayed in operation during construction" },
     ],
     workstreams: [
-      { label: "Project Management", href: "/services/project-program-management" },
+      { label: "Project Management", href: "/services/project-management" },
       { label: "Construction Management", href: "/services/construction-management" },
       { label: "Engineering Services", href: "/services/engineering-services" },
     ],

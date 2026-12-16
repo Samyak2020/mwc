@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { LIVE_SERVICES } from "./src/lib/liveServices";
 
 const nextConfig: NextConfig = {
   images: {
@@ -14,6 +15,10 @@ const nextConfig: NextConfig = {
       { source: "/comp-:n(1|2|3)", destination: "/drafts/comp-:n", permanent: false },
       // the nav used to link the commercial page here
       { source: "/industries/construction", destination: "/industries/commercial-industrial", permanent: false },
+      // service pages not published yet (see liveServices)
+      ...(process.env.NODE_ENV === "development"
+        ? []
+        : [{ source: `/services/:slug((?!(?:${LIVE_SERVICES.join("|")})$)[a-z-]+)`, destination: "/all-services", permanent: false }]),
     ];
   },
 };

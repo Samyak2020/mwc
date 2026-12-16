@@ -13,14 +13,14 @@ export const metadata: Metadata = {
 // Projects (copy: "MWC Website Content 2", word for word and in its order), on
 // the Power Generation template. With one record and no stages, the records sit
 // in place (StoryRecordList) rather than on the pinned timeline. Photographs
-// are placeholders until project images are supplied.
+// are stock (Unsplash) until project images are supplied.
 export default function ElectricVehicleChargingPage() {
   return (
     <>
       <SiteNav v2 />
       <main>
         <StoryHero
-          image={{ src: "/projects/heroes/ev.jpg", alt: "The MWC program team meeting around a table" }}
+          image={{ src: "/projects/photos/ev-hero.jpg", alt: "A white electric car plugged in at a charging station", focus: "78% 50%" }}
           title={["Electric Vehicle Charging and","Demand-Side Management","Program Delivery"]}
           band={["Electric Vehicle Charging","Demand-Side Management","Program Delivery","Permitting","Field Verification"]}
         />

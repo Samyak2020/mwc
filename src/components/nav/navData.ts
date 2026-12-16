@@ -57,7 +57,7 @@ export const serviceGroups: { label: string; href?: string; links: Link[] }[] =
         },
         {
           label: "Project Management",
-          href: "/services/project-program-management",
+          href: "/services/project-management",
         },
         {
           label: "Controls and Scheduling",
@@ -69,7 +69,7 @@ export const serviceGroups: { label: string; href?: string; links: Link[] }[] =
         },
         {
           label: "Safety Management",
-          href: "/services/construction-safety-management",
+          href: "/services/safety-management",
         },
         {
           label: "Coordination and Document Control",
