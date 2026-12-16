@@ -21,6 +21,8 @@ const items: Item[] = [
   { label: "Projects", href: "/projects", menu: "projects", section: ["/projects"] },
   { label: "Client Resources", href: "/client-resources", section: ["/client-resources"] },
   { label: "Company", href: "/about", menu: "company", section: ["/about", "/careers"] },
+  // temporary, to show the client the 404 page (see app/page-not-found)
+  { label: "404", href: "/page-not-found", section: ["/page-not-found"] },
 ];
 
 // Site header, after bayshore.ai: a full-width bar fixed to the top of the

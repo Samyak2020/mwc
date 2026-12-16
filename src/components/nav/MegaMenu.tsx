@@ -368,6 +368,12 @@ export function MobileMenu({
           </a>
         ))}
       </Group>
+      {/* temporary, to show the client the 404 page (see app/page-not-found) */}
+      <li className="border-b border-fg/10">
+        <a href="/page-not-found" className="block py-4 text-xl leading-none" onClick={onNavigate}>
+          404
+        </a>
+      </li>
       {cta && (
         <li className="mt-6">
           <a

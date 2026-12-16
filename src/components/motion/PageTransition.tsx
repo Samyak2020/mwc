@@ -8,7 +8,7 @@ import { pageTransition as t } from "@/lib/motion";
 import { zoomIn, zoomOut } from "./hubZoom";
 
 // Pages that use the transition; other links navigate normally.
-const pages = new Set(["/", "/about", "/all-services", "/careers", "/contact", "/client-resources", "/industries/power-producers", "/industries/utilities", "/industries/government", "/industries/commercial-industrial", "/industries/oil-gas", "/projects/power-generation", "/projects/solar-battery-storage", "/projects/transmission-distribution", "/projects/electric-vehicle-charging", "/projects/microgrids", "/privacy", "/terms"]);
+const pages = new Set(["/", "/about", "/all-services", "/careers", "/contact", "/client-resources", "/industries/power-producers", "/industries/utilities", "/industries/government", "/industries/commercial-industrial", "/industries/oil-gas", "/projects/power-generation", "/projects/solar-battery-storage", "/projects/transmission-distribution", "/projects/electric-vehicle-charging", "/projects/microgrids", "/privacy", "/terms", "/page-not-found"]);
 
 // A service page that isn't published yet shows the 404: it has no hub to zoom
 // out to, so its pill takes the usual transition.
