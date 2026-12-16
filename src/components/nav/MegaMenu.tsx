@@ -223,7 +223,6 @@ export function MenuContent({ menu }: { menu: MenuKey }) {
         ) : menu === "projects" ? (
           <LinksPanel
             groups={projectGroups}
-            viewAll={["/projects", "View all projects"]}
             widths={[340]}
             picture={(href) => <ProjectPreview href={href} />}
           />
@@ -342,13 +341,6 @@ export function MobileMenu({
             {l.label}
           </a>
         ))}
-        <a
-          href="/projects"
-          className="mt-3 block py-2 text-base font-medium text-navy"
-          onClick={onNavigate}
-        >
-          View all projects
-        </a>
       </Group>
       {[["Client Resources", "/client-resources"]].map(([label, href]) => (
         <li key={label} className="border-b border-fg/10">
