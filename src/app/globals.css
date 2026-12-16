@@ -706,6 +706,34 @@ body {
   stroke: rgb(42 46 58 / 0.12);
 }
 
+/* The title behind the site: as wide as the page, each line falling from navy
+   through sky into the page like the project heroes' backdrop (RisingSky).
+   The negative margin tucks the figure up over it. */
+.nf-title {
+  font-size: min(17.6vw, 22svh);
+  margin-bottom: -0.5em;
+  white-space: nowrap;
+}
+.nf-title > span {
+  display: block;
+}
+.nf-sky {
+  display: inline-block;
+  padding-right: 0.03em;
+  color: transparent;
+  background: linear-gradient(180deg in oklab, var(--color-navy) 12%, var(--color-sky) 58%, var(--color-bg) 92%);
+  background-clip: text;
+}
+@media (min-width: 640px) {
+  .nf-title {
+    font-size: min(11.4vw, 24svh);
+    margin-bottom: -0.94em;
+  }
+  .nf-title > span {
+    display: inline;
+  }
+}
+
 /* The 404's building site (not-found/site.js): the same shading, with a solid's
    front, right side and top told apart because its pieces are large. It is
    always moving, so no filters. */

@@ -1,4 +1,5 @@
 import { Blueprint } from "@/components/nav/Blueprint";
+import { Line, RevealHeading } from "@/components/motion/LineReveal";
 import { HairlineFigure } from "@/components/services/draft6/hairline/HairlineFigure";
 import { WsDefs } from "@/components/services/draft6/WsDefs";
 
@@ -9,9 +10,18 @@ const onGround = `matrix(${[(c + s) / 2 / c, (K * (s - c)) / 2 / c, c - s, K * (
 
 export function NotFound() {
   return (
-    <section data-nav-theme="light" aria-labelledby="nf-title" className="shell flex min-h-svh flex-col items-center justify-center pt-20 pb-12 text-center">
+    <section data-nav-theme="light" aria-labelledby="nf-title" className="shell flex isolate min-h-svh flex-col items-center justify-center pt-20 pb-12 text-center">
       <WsDefs />
-      <div className="relative isolate w-full max-w-[min(1080px,calc((100svh-330px)*1.362))] min-w-[min(100%,480px)]">
+      {/* the title stands behind the site, cranes and all */}
+      <RevealHeading as="h1" trigger="load" id="nf-title" className="nf-title display relative -z-10">
+        <Line>
+          <span className="nf-sky">Page Not</span>
+        </Line>{" "}
+        <Line>
+          <span className="nf-sky">Found</span>
+        </Line>
+      </RevealHeading>
+      <div className="relative isolate w-full max-w-[min(1080px,calc((100svh-270px)*1.362))] min-w-[min(100%,480px)]">
         <svg viewBox="0 0 640 470" aria-hidden className="absolute inset-0 -z-10 size-full overflow-visible">
           <defs>
             <radialGradient id="nf-fade">
@@ -30,10 +40,7 @@ export function NotFound() {
         </svg>
         <HairlineFigure name="site404" className="ws-figure site-404 w-full" />
       </div>
-      <h1 id="nf-title" className="mt-8 font-display text-[34px] leading-[1.08] font-semibold tracking-[-0.025em] text-balance lg:text-[48px]">
-        Page Not Found
-      </h1>
-      <p className="mt-3 max-w-[44ch] text-lg leading-[1.5] text-balance text-fg/70">The page you’re looking for has moved or hasn’t been built.</p>
+      <p className="mt-8 max-w-[44ch] text-lg leading-[1.5] text-balance text-fg/70">The page you’re looking for has moved or hasn’t been built.</p>
       <div className="mt-6 flex flex-wrap justify-center gap-3">
         {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- PageTransition takes plain links */}
         <a href="/" className="cta btn btn-dark btn-raised rounded-[4px] bg-navy px-6 py-4 text-base leading-[1.15] font-semibold tracking-[-0.005em] text-bg">
