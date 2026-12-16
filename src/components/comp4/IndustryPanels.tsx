@@ -14,6 +14,7 @@ type Industry = {
   image: string;
   description: string;
   cta: string;
+  href: string;
 };
 
 // Copy: "MWC Website Content 1" (home page, Depth of Experience Across Industries).
@@ -24,6 +25,7 @@ const industries: Industry[] = [
     description:
       "MWC provides owner’s representation, construction management and project controls for individual facilities and multi-site portfolios.",
     cta: "Keep Your Projects on Schedule",
+    href: "/industries/power-producers",
   },
   {
     name: "Utilities",
@@ -31,6 +33,7 @@ const industries: Industry[] = [
     description:
       "Within electric, natural gas and water utility capital delivery organizations, MWC provides project and program management, construction oversight and project controls.",
     cta: "Add Capacity to Your Capital Program",
+    href: "/industries/utilities",
   },
   {
     name: "Government",
@@ -38,6 +41,7 @@ const industries: Industry[] = [
     description:
       "Federal, state and local projects are delivered by MWC, a certified service-disabled veteran-owned small business.",
     cta: "Contract With a Certified Veteran-Owned Firm",
+    href: "/industries/government",
   },
   {
     name: "Commercial, Industrial and General Contractors",
@@ -45,6 +49,7 @@ const industries: Industry[] = [
     description:
       "Owner-side project oversight and project delivery personnel are available for commercial, industrial and on-site energy projects, with added support for contractor teams.",
     cta: "Build Without Disrupting Operations",
+    href: "/industries/commercial-industrial",
   },
   {
     name: "Oil and Gas",
@@ -52,6 +57,7 @@ const industries: Industry[] = [
     description:
       "From upstream production sites to midstream pipelines and downstream refinery turnarounds, projects are managed with contractor safety oversight from mobilization to closeout.",
     cta: "Plan Your Next Turnaround",
+    href: "/industries/oil-gas",
   },
 ];
 
@@ -182,7 +188,7 @@ export function IndustryPanels() {
                           </p>
                         </div>
                         <a
-                          href="#"
+                          href={industry.href}
                           className="cta btn flex items-center justify-center gap-[9px] bg-sky px-6 py-4 text-base leading-[1.1] font-semibold tracking-[-0.005em] text-bg lg:whitespace-nowrap"
                         >
                           {industry.cta}

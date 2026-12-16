@@ -3,18 +3,17 @@
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { LIVE_SERVICES } from "@/lib/liveServices";
+import { isLiveService } from "@/lib/liveServices";
 import { pageTransition as t } from "@/lib/motion";
 import { zoomIn, zoomOut } from "./hubZoom";
 
 // Pages that use the transition; other links navigate normally.
 const pages = new Set(["/", "/about", "/all-services", "/careers", "/contact", "/client-resources", "/industries/power-producers", "/industries/utilities", "/industries/government", "/industries/commercial-industrial", "/industries/oil-gas", "/projects/power-generation", "/projects/solar-battery-storage", "/projects/transmission-distribution", "/projects/electric-vehicle-charging", "/projects/microgrids", "/privacy", "/terms"]);
 
-// Where a link really leads: a service page that isn't published yet goes to
-// All Services (the redirect in next.config).
+// A service page that isn't published yet shows the 404: it has no hub to zoom
+// out to, so its pill takes the usual transition.
 const isService = (path: string) => path.startsWith("/services/");
-const published = (path: string) => process.env.NODE_ENV === "development" || LIVE_SERVICES.includes(path.split("/")[2]);
-const resolve = (path: string) => (isService(path) && !published(path) ? "/all-services" : path);
+const hasHub = (path: string) => isService(path) && isLiveService(path.split("/")[2]);
 
 type Lenis = { scrollTo: (y: number, o: object) => void };
 const lenis = () => (window as unknown as { __lenis?: Lenis }).__lenis;
@@ -81,15 +80,10 @@ export function PageTransition() {
       if (!a || (a.target && a.target !== "_self") || a.hasAttribute("download")) return;
       const url = new URL(a.href, window.location.href);
       if (url.origin !== window.location.origin || url.pathname === window.location.pathname) return;
-      const path = resolve(url.pathname);
+      const path = url.pathname;
       if (!pages.has(path) && !isService(path)) return;
       e.preventDefault();
       if (zooming.current) return;
-      if (path === window.location.pathname) {
-        // an unpublished service, from All Services itself
-        lenis()?.scrollTo(0, {});
-        return;
-      }
       // between the two legal pages: switch straight across, no transition
       const legal = (path: string) => path === "/privacy" || path === "/terms";
       if (reduce || (legal(path) && legal(window.location.pathname))) {
@@ -97,7 +91,7 @@ export function PageTransition() {
         return;
       }
       const chip = a.closest<HTMLElement>(".hub-chip");
-      if (chip && isService(path)) {
+      if (chip && hasHub(path)) {
         void zoom(chip, path);
         return;
       }

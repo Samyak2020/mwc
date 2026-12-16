@@ -126,6 +126,21 @@ const Drawing = memo(function Drawing({ scene }: { scene: Scene }) {
   );
 });
 
+// the services' pages, by the names this section gives them
+const SERVICE_HREF: Record<string, string> = {
+  "Owner’s Representative": "/services/owners-representative",
+  "Engineering Services": "/services/engineering-services",
+  "Engineering Service": "/services/engineering-services",
+  "Construction Management": "/services/construction-management",
+  "Project/Program Management": "/services/project-management",
+  "Project Scheduling": "/services/project-controls-scheduling",
+  "Safety Management": "/services/safety-management",
+  "Utility Service Coordination": "/services/utility-interconnection-coordination",
+  "Technology Implementation": "/services/technology-project-management",
+  "Project Coordination": "/services/project-coordination",
+  Decommissioning: "/services/power-plant-decommissioning",
+};
+
 const stages = workstreams.map((w, i) => ({ n: i + 1, title: w.title, description: w.description, services: w.services }));
 
 /** `light`: the white version (comp 4): light faces, ink/navy lines, white scrims.
@@ -494,7 +509,7 @@ export function FieldJourney({ light = false, soft = false, intro: introProp = f
                 {s.services.map((name) => (
                   <li key={name} className="border-b border-bg/20">
                     <a
-                      href="#"
+                      href={SERVICE_HREF[name] ?? "/all-services"}
                       className="group/link flex min-h-9 items-center justify-between gap-4 py-1.5 text-[15px] lg:text-base leading-[1.25] font-medium decoration-bg/50 underline-offset-4 hover:underline focus-visible:underline focus-visible:outline-none"
                     >
                       {name}
