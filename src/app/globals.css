@@ -706,6 +706,70 @@ body {
   stroke: rgb(42 46 58 / 0.12);
 }
 
+/* The 404's building site (not-found/site.js): the same shading, with a solid's
+   front, right side and top told apart because its pieces are large. It is
+   always moving, so no filters. */
+.site-404 {
+  aspect-ratio: 640 / 470;
+}
+.ws-figure.site-404 > svg {
+  overflow: visible;
+  height: 100%;
+  max-height: none;
+  filter: none;
+}
+.site-404 > svg :is(path, circle) {
+  filter: none !important;
+  transition: none;
+}
+.site-404 > svg .shade {
+  fill: rgb(27 33 64 / 0.07);
+  stroke: none;
+}
+.site-404 > svg .sky {
+  stroke: rgb(16 84 170 / 0.35);
+}
+.site-404 > svg .sky.f {
+  fill: url(#wsg-sky);
+  fill-rule: evenodd;
+}
+.site-404 > svg .sky.s {
+  fill: #1b60c2;
+}
+.site-404 > svg .sky.t {
+  fill: url(#wsg-sky-top);
+}
+.site-404 > svg :is(.raw, .steel).f {
+  fill: url(#wsg-top);
+}
+.site-404 > svg :is(.raw, .steel).s {
+  fill: url(#wsg-side);
+}
+.site-404 > svg :is(.raw, .steel).t {
+  fill: #fff;
+}
+.site-404 > svg :is(.raw, .steel) {
+  stroke: rgb(42 46 58 / 0.3);
+}
+.site-404 > svg .nf.lace {
+  stroke: rgb(42 46 58 / 0.34);
+}
+.site-404 > svg .nf.rope {
+  stroke: rgb(42 46 58 / 0.6);
+}
+.site-404 > svg .nf.joint {
+  stroke: rgb(255 255 255 / 0.35);
+}
+/* the outline of what isn't built yet */
+.site-404 > svg .nf.plan {
+  stroke: #1f78d1;
+  stroke-width: 1.2;
+  stroke-dasharray: 4 4;
+}
+.site-404 > svg .nf.puff {
+  stroke: #1f78d1;
+}
+
 /* All Services hero hub (HeroHub.tsx): white tile and chips on the sky hero.
    The chips size in em, so one font-size scales them whole. */
 .hub {

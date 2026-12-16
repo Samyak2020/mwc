@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { motion, useReducedMotion } from "motion/react";
+import { useHubArrival } from "@/components/motion/hubZoom";
 import { Rise } from "@/components/motion/Rise";
 import { Blueprint } from "@/components/nav/Blueprint";
 import { Arrow } from "@/components/ui/Arrow";
@@ -45,7 +46,8 @@ function ServiceTile({ d }: { d: ServicePageData }) {
 function Hero({ d }: { d: ServicePageData }) {
   const reduce = useReducedMotion();
   const me = SERVICES.find((s) => s.href === href(d))!;
-  const rise = (delay: number) => (reduce ? {} : { initial: { opacity: 0, y: 12 }, animate: { opacity: 1, y: 0, transition: { duration: duration.slow, ease: ease.out, delay } } });
+  const { play } = useHubArrival(); // from All Services, the words wait for the camera
+  const rise = (delay: number) => (reduce ? {} : { initial: { opacity: 0, y: 12 }, animate: play && { opacity: 1, y: 0, transition: { duration: duration.slow, ease: ease.out, delay } } });
   return (
     <header data-hero data-nav-theme="dark" data-nav-clear="" className="transition-grid relative isolate flex min-h-svh flex-col overflow-hidden bg-sky text-bg">
       <Image

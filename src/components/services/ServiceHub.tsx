@@ -13,7 +13,7 @@ import { serviceGroups } from "@/components/nav/navData";
 // Everything is in em, so the font size set on it is its scale.
 
 // what to keep in view when a service's wide photo is cropped to a tall frame
-const FOCUS = ["50%", "48%", "50%", "48%", "88%", "62%", "90%", "100%", "18%", "32%", "62%"];
+const FOCUS = ["15%", "48%", "50%", "48%", "88%", "62%", "90%", "100%", "18%", "32%", "62%"];
 
 // icons for the three Specialized Services, on the same 24 grid as the rest
 const MORE: ReactNode[] = [

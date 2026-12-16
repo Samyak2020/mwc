@@ -79,7 +79,7 @@ export const SERVICE_PAGES: ServicePageData[] = [
     story: {
       heading: "Your Contractor Has a Team on Site. You Should Too.",
       text: "Your engineering, procurement and construction (EPC) contractor reports its progress and prices its changes. With MWC in the field, you pay for verified progress and close every gap long before turnover, when fixes are fastest and least expensive.",
-      alt: "Two MWC representatives in branded vests walking a plant yard",
+      alt: "Two people in hard hats pointing out work to check on a construction site",
     },
     scope: {
       heading: "Oversight at Every Milestone",

@@ -143,6 +143,33 @@ export const pageTransition = {
   revealEase: [0.33, 1, 0.68, 1] as const,
   /** how far the new page rises into place, px */
   rise: 100,
+  photoWait: 0.9, // s at most to wait for the next hero's photo, in the hub zoom
+  giveUp: 8, // s before falling back to a plain page load
+} as const;
+
+// From a pill on the All Services hub into that service's page: in on the whole
+// pill with the photo gone soft behind it, then back out as it draws in to the
+// new page's square tile.
+export const hubZoom = {
+  in: { duration: 0.85, ease: [0.6, 0, 0.3, 1] as const },
+  out: { duration: 1.1, ease: [0.5, 0, 0.15, 1] as const },
+  pill: { share: 0.66, phone: 0.88, max: 1100 }, // its width at the closest point: of the screen's, and at most px
+  blur: 22, // px, the photo behind it
+  depth: 0.45, // how much of the zoom (as a power) reaches the page behind
+  back: 1.35, // the new page's photo starts this much closer
+  name: 1.5, // and the tile's name this much larger
+  release: 0.5, // of the way out: the words rise and the hub gets ready to branch
+} as const;
+
+// A service page's hub branching out: each line runs from the tile, and its
+// chip opens as the line lands.
+export const hubBranch = {
+  delay: 0.25, // s, once the tile is settling
+  step: 0.07, // between lines
+  line: { duration: 0.65, ease: [0.45, 0, 0.2, 1] as const },
+  land: 0.45, // s into its line that a chip starts to open
+  chip: { duration: 0.5, ease: [0.22, 1, 0.36, 1] as const },
+  from: { scale: 0.7, travel: 0.22 }, // a chip's starting size, and how far back toward the tile (of its distance)
 } as const;
 
 // About page team carousel: the row slides to the chosen card; a card turns

@@ -39,7 +39,9 @@ export type ScopeFigure =
   | "turbine"
   | "energize"
   | "closure";
-export type FigureName = WorkstreamFigure | ScopeFigure;
+/** the 404 page's building site (../../../not-found) */
+type PageFigure = "site404";
+export type FigureName = WorkstreamFigure | ScopeFigure | PageFigure;
 
 const FIGURES: Record<FigureName, () => Promise<unknown>> = {
   contract: () => import("./figures/contract.js"),
@@ -61,6 +63,7 @@ const FIGURES: Record<FigureName, () => Promise<unknown>> = {
   turbine: () => import("../../page/figures/turbine.js"),
   energize: () => import("../../page/figures/energize.js"),
   closure: () => import("../../page/figures/closure.js"),
+  site404: () => import("../../../not-found/site.js"),
 };
 
 const registry = new Map<string, Figure>();

@@ -2,7 +2,8 @@
 
 import { motion, useReducedMotion } from "motion/react";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
-import { duration, ease, heroHub } from "@/lib/motion";
+import { useHubArrival } from "@/components/motion/hubZoom";
+import { duration, ease, heroHub, hubBranch } from "@/lib/motion";
 import { allServices as c } from "../allServicesData";
 
 // The heroes' hub (after the client's recording of OriginKit's system diagram):
@@ -11,7 +12,8 @@ import { allServices as c } from "../allServicesData";
 // run a line to its chip, and the chip lights up as the beam lands.
 //
 // The service pages pass their own branches and put the service on the tile
-// in the logo's place (six chips: two above, one a side, two below).
+// in the logo's place (six chips: two above, one a side, two below). Theirs
+// branches out: the lines run from the tile and each chip opens as its line lands.
 //
 // One list serves both layouts: from lg the chips ring the tile
 // (two above, two a side, two below); below that the tile sits over two
@@ -157,11 +159,14 @@ const WORKSTREAMS: HubItem[] = c.workstreams.items.map((w, i) => ({ href: w.href
 export function HeroHub({ items = WORKSTREAMS, tile: face, className = "" }: { items?: HubItem[]; tile?: ReactNode; className?: string }) {
   const places = items.length === 6 ? PLACE_SIX : PLACE;
   const reduce = useReducedMotion();
+  const branches = !!face;
+  const { zoomed, play } = useHubArrival();
+  const lineAt = (i: number) => hubBranch.delay + i * hubBranch.step;
   const scene = useRef<HTMLDivElement>(null);
   const tile = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const chips = useRef<(HTMLElement | null)[]>([]);
-  const [geo, setGeo] = useState<{ w: number; h: number; paths: string[] } | null>(null);
+  const [geo, setGeo] = useState<{ w: number; h: number; paths: string[]; back: { x: number; y: number }[] } | null>(null);
 
   // measure the chips and lay the lines between them
   useEffect(() => {
@@ -182,8 +187,14 @@ export function HeroHub({ items = WORKSTREAMS, tile: face, className = "" }: { i
       };
       const ring = window.matchMedia("(min-width: 1024px)").matches;
       const tb = box(t);
-      const paths = places.map((p, i) => route(tb, box(chips.current[i]!), p.slot, p.side, ring));
-      setGeo((g) => (g && g.w === el.clientWidth && g.h === el.clientHeight && g.paths.join() === paths.join() ? g : { w: el.clientWidth, h: el.clientHeight, paths }));
+      const boxes = places.map((_, i) => box(chips.current[i]!));
+      const paths = places.map((p, i) => route(tb, boxes[i], p.slot, p.side, ring));
+      // from each chip part of the way back to the tile, where it opens from
+      const back = boxes.map((b) => ({
+        x: (tb.x + tb.w / 2 - b.x - b.w / 2) * hubBranch.from.travel,
+        y: (tb.y + tb.h / 2 - b.y - b.h / 2) * hubBranch.from.travel,
+      }));
+      setGeo((g) => (g && g.w === el.clientWidth && g.h === el.clientHeight && g.paths.join() === paths.join() ? g : { w: el.clientWidth, h: el.clientHeight, paths, back }));
     };
     const ro = new ResizeObserver(measure);
     ro.observe(el);
@@ -195,7 +206,7 @@ export function HeroHub({ items = WORKSTREAMS, tile: face, className = "" }: { i
   useEffect(() => {
     const cv = canvas.current;
     const ctx = cv?.getContext("2d");
-    if (!geo || !cv || !ctx || reduce) return;
+    if (!geo || !cv || !ctx || reduce || !play) return;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     cv.width = Math.round(geo.w * dpr);
     cv.height = Math.round(geo.h * dpr);
@@ -212,7 +223,7 @@ export function HeroHub({ items = WORKSTREAMS, tile: face, className = "" }: { i
     const lastAt = lines.map(() => -Infinity);
     const litUntil = lines.map(() => 0);
     let clock = 0;
-    let nextAt = heroHub.startDelay;
+    let nextAt = branches ? lineAt(places.length) + hubBranch.line.duration : heroHub.startDelay;
     let bag: number[] = [];
     const pick = () => {
       // every line gets its turn, in a fresh random order each round
@@ -322,7 +333,26 @@ export function HeroHub({ items = WORKSTREAMS, tile: face, className = "" }: { i
       cancelAnimationFrame(raf);
       lines.forEach((_, i) => light(i, false));
     };
-  }, [geo, reduce]);
+  }, [geo, reduce, play, branches, places]);
+
+  // a chip opens out from the tile's side as its line lands
+  const opening = (i: number) => {
+    const shut = { opacity: 0, scale: hubBranch.from.scale, x: geo?.back[i].x ?? 0, y: geo?.back[i].y ?? 0 };
+    return {
+      initial: reduce ? (false as const) : { opacity: 0 },
+      animate: reduce || (geo && play) ? "open" : "shut",
+      variants: {
+        shut: { ...shut, transition: { duration: 0 } },
+        open: {
+          opacity: [0, 1],
+          scale: [shut.scale, 1],
+          x: [shut.x, 0],
+          y: [shut.y, 0],
+          transition: { ...hubBranch.chip, delay: lineAt(i) + hubBranch.land },
+        },
+      },
+    };
+  };
 
   return (
     <div className={`hub ${className}`}>
@@ -336,19 +366,32 @@ export function HeroHub({ items = WORKSTREAMS, tile: face, className = "" }: { i
               stroke="#fff"
               strokeWidth={1.25}
               aria-hidden
-              initial={reduce ? false : { opacity: 0 }}
+              initial={reduce || branches ? false : { opacity: 0 }}
               animate={{ opacity: 0.38, transition: { duration: duration.slow, delay: 0.5 } }}
             >
-              {geo.paths.map((d, i) => (
-                <path key={i} d={d} />
-              ))}
+              {geo.paths.map((d, i) =>
+                branches ? (
+                  <motion.path
+                    key={i}
+                    d={d}
+                    initial={reduce ? false : { pathLength: 0, opacity: 0 }}
+                    animate={
+                      play
+                        ? { pathLength: 1, opacity: 1, transition: { pathLength: { ...hubBranch.line, delay: lineAt(i) }, opacity: { duration: 0, delay: lineAt(i) } } }
+                        : undefined
+                    }
+                  />
+                ) : (
+                  <path key={i} d={d} />
+                ),
+              )}
             </motion.svg>
           )}
           <canvas ref={canvas} className="pointer-events-none absolute inset-0 size-full" aria-hidden />
           <div ref={tile} className="hub-tile-at">
             <motion.div
               className="hub-tile"
-              initial={reduce ? false : { opacity: 0, scale: 0.94 }}
+              initial={reduce || zoomed ? false : { opacity: 0, scale: 0.94 }}
               animate={{ opacity: 1, scale: 1, transition: { duration: duration.slow, ease: ease.out, delay: 0.2 } }}
             >
               {face ?? <TileLogo />}
@@ -361,8 +404,10 @@ export function HeroHub({ items = WORKSTREAMS, tile: face, className = "" }: { i
               <motion.li
                 key={w.label}
                 className={`relative min-w-0 lg:absolute ${places[i].at}`}
-                initial={reduce ? false : { opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0, transition: { duration: duration.slow, ease: ease.out, delay: 0.35 + i * 0.05 } }}
+                {...(branches ? opening(i) : {
+                  initial: reduce ? false : { opacity: 0, y: 8 },
+                  animate: { opacity: 1, y: 0, transition: { duration: duration.slow, ease: ease.out, delay: 0.35 + i * 0.05 } },
+                })}
               >
                 <Chip
                   href={w.href}
