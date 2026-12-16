@@ -18,18 +18,18 @@ const FOUR = [
   [[20, 39], [37, 71], [37, 39]],
 ];
 
-// The 0 is a ring of sixteen blocks, [column, row]. The bottom course is in
-// from the start; each crane lays its own half, bottom up.
-const COURSE = [[0, 0], [1, 0], [2, 0], [3, 0]];
-const LEFT = [[0, 1], [0, 2], [0, 3], [0, 4], [0, 5], [1, 5]];
-const RIGHT = [[3, 1], [3, 2], [3, 3], [3, 4], [3, 5], [2, 5]];
+// The 0 is a ring of sixteen blocks, [column, row]. Most of it stands from the
+// start, so it always reads as a 0; each crane closes its own half, bottom up.
+const COURSE = [[0, 0], [1, 0], [2, 0], [3, 0], [0, 1], [3, 1], [0, 2], [3, 2], [0, 3], [3, 3]];
+const LEFT = [[0, 4], [0, 5], [1, 5]];
+const RIGHT = [[3, 4], [3, 5], [2, 5]];
 
 // One crane's round, in seconds from its start.
 const T = { hoist: [0.15, 0.95], swing: [0.7, 1.75], lower: [1.65, 2.25], drop: 2.3, fall: 0.17, up: [2.5, 3], back: [2.75, 3.7], down: [3.4, 3.95], next: 1.9 };
 const ROUND = 4, LAG = ROUND / 2;
-const BUILT = ROUND * 6 + LAG - 1.3, HOLD = 2.8, CLEAR = 1.3; // all laid, admired, cleared
+const BUILT = ROUND * LEFT.length + LAG - 1.3, HOLD = 2.8, CLEAR = 1.3; // all laid, admired, cleared
 const LOOP = BUILT + HOLD + CLEAR;
-const STILL = ROUND * 3 + 1.75;
+const STILL = ROUND + 1.75;
 const CRANES = [
   { x: 64, y: -27, h: 160, carry: 114, pad: [44, 60], jobs: LEFT, lag: 0 },
   { x: 163, y: -27, h: 144, carry: 108, pad: [196, 60], jobs: RIGHT, lag: LAG },
