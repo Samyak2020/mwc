@@ -29,7 +29,7 @@ export function AboutHero({
   id = "about-title",
   lines = ["About", "MWC"],
   intro = "Learn what sets MWC apart: experienced leadership, proven project workstreams and a commitment to representing your interests.",
-  image = "/about-v2/hero.png",
+  image = "/about-v2/hero.webp",
   alt = "MWC field leads walking a power generation site",
   titleClassName = "text-[72px] leading-[0.85] sm:text-[120px] lg:fs-u-160",
   band,
@@ -163,7 +163,7 @@ export function AboutStory() {
       <div className="relative aspect-[4/5] w-full self-start overflow-hidden rounded-[4px] bg-navy lg:mt-u-56">
         <ImageReveal>
           <Image
-            src="/about-v2/story.png"
+            src="/about-v2/story.webp"
             alt=""
             fill
             sizes="(min-width: 1024px) 40vw, 100vw"
@@ -183,7 +183,7 @@ export function AboutStory() {
 const workstreams = [
   {
     name: "Plan and Develop",
-    image: "/about-v2/ws-plan.png",
+    image: "/about-v2/ws-plan.webp",
     text: "Scope, schedule, budget and delivery responsibilities set before construction begins.",
   },
   {
@@ -193,7 +193,7 @@ const workstreams = [
   },
   {
     name: "Operate and Maintain",
-    image: "/about-v2/ws-operate.png",
+    image: "/about-v2/ws-operate.webp",
     text: "Outages, overhauls and technology implementations planned around your operating requirements.",
   },
   {
@@ -306,7 +306,7 @@ export function AboutResults() {
       <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[4px] bg-navy">
         <ImageReveal>
           <Image
-            src="/about-v2/results-v2.png"
+            src="/about-v2/results-v2.webp"
             alt=""
             fill
             sizes="(min-width: 1024px) 40vw, 100vw"
@@ -419,7 +419,7 @@ export function AboutTeam() {
           <ImageReveal>
             <div aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,#3a3936_0%,#45433f_45%,#2c3038_70%,#1a2230_100%)]" />
             <Image
-              src="/about-v2/andrew.png"
+              src="/about-v2/andrew.webp"
               alt="Andrew Schaaf"
               fill
               sizes="(min-width: 1024px) 38vw, 100vw"

@@ -69,7 +69,7 @@ export function Cta4({
         {/* photo half: x 361.3–739.5 of the box, cropped to the right half of the photo */}
         <div className="absolute top-0 left-[49.5%] h-full w-[51.81%] overflow-hidden">
           <div className="absolute top-[-10.83%] left-[-121.92%] h-[122.29%] w-[246.77%]">
-            <Image src="/comp4/gen-photo.png" alt="" fill sizes="(min-width: 1024px) 65vw, 100vw" quality={PHOTO_QUALITY} className="object-fill" />
+            <Image src="/comp4/gen-photo.webp" alt="" fill sizes="(min-width: 1024px) 65vw, 100vw" quality={PHOTO_QUALITY} className="object-fill" />
           </div>
           {/* the MWC mark on the door: the nav logo, in full colour as a decal */}
           <div

@@ -79,7 +79,7 @@ export function Leadership() {
                   darkening towards the bottom like the suit */}
               <div aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,#3a3936_0%,#45433f_45%,#2c3038_70%,#1a2230_100%)]" />
               <Image
-                src="/figma/leadership.png"
+                src="/figma/leadership.webp"
                 alt="Andrew Schaaf"
                 fill
                 sizes="(min-width: 1024px) 40vw, 100vw"

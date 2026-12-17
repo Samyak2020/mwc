@@ -42,7 +42,7 @@ export function Draft6Letter() {
       </div>
       <Rise className="mt-10 flex items-center gap-4 border-t border-fg/15 pt-6">
         <span className="relative size-14 shrink-0 overflow-hidden rounded-[4px] bg-[#e6e9ee]">
-          <Image src="/about-v2/andrew.png" alt="" fill sizes="56px" className="object-cover" />
+          <Image src="/about-v2/andrew.webp" alt="" fill sizes="56px" className="object-cover" />
         </span>
         <span>
           <span className="block text-base font-semibold">{l.signature.name}</span>

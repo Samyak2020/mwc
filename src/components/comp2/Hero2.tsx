@@ -62,7 +62,7 @@ export function Hero2({
               (1440×2194 for a 1792×2388 file); match it so the crew reads as designed */}
           <motion.div className="absolute inset-x-0 -top-[4%] -bottom-[4%] origin-[60%_55%] scale-y-[1.143]" style={{ y: photoY }}>
             <Image
-              src="/home/hero-hd.jpg"
+              src="/home/hero-hd.webp"
               alt=""
               fill
               priority

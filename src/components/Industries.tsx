@@ -81,7 +81,7 @@ export function Industries({ contentY }: { contentY: MotionValue<number> }) {
         className="absolute inset-x-0 top-[calc(var(--hero-over)-420px)] bottom-0 overflow-hidden lg:top-[calc(var(--hero-over)-var(--u)*880)]"
       >
         <Image
-          src="/comp1r/industries-bg.png"
+          src="/comp1r/industries-bg.webp"
           alt=""
           fill
           sizes="100vw"

@@ -22,7 +22,7 @@ type Workstream = {
 export const workstreams: Workstream[] = [
   {
     title: "Plan and Develop",
-    image: "/figma/ws-plan-hd.jpg",
+    image: "/figma/ws-plan-hd.webp",
     titleClass: "lg:top-u-498 lg:w-u-320",
     description:
       "MWC helps you establish your scope, schedule, budget and delivery responsibilities before construction begins. We coordinate technical reviews, identify dependencies and set up the controls you need to track decisions and project performance.",
@@ -53,7 +53,7 @@ export const workstreams: Workstream[] = [
   },
   {
     title: "Operate and Maintain",
-    image: "/figma/ws-operate-hd.jpg",
+    image: "/figma/ws-operate-hd.webp",
     titleClass: "lg:top-u-498 lg:w-u-320",
     description:
       "During construction, we coordinate field activities around your contract requirements, schedule and budget. Our team monitors contractor progress, reviews proposed changes, provides safety oversight and tracks inspections and documentation through turnover.",
@@ -70,7 +70,7 @@ export const workstreams: Workstream[] = [
   },
   {
     title: "Decommission",
-    image: "/figma/ws-decom-hd.jpg",
+    image: "/figma/ws-decom-hd.webp",
     crop: { left: "-53.69%", width: "188.76%" },
     titleClass: "lg:top-u-518 lg:w-u-346",
     description:

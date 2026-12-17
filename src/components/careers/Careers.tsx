@@ -21,14 +21,14 @@ const grid = "lg:pl-[calc(var(--u)*400)]";
 
 // Figma 819:876 "Life at MWC", in order; pos = the Figma crop
 const photos = [
-  { src: "/careers-v2/strip-1.png", wide: false, pos: "50% 50%" },
-  { src: "/careers-v2/strip-2.png", wide: true, pos: "50% 50%" },
-  { src: "/careers-v2/strip-3.png", wide: true, pos: "50% 50%" },
-  { src: "/careers-v2/strip-4.png", wide: false, pos: "24% 12%" },
-  { src: "/careers-v2/strip-5.png", wide: true, pos: "50% 50%" },
-  { src: "/careers-v2/strip-6.png", wide: false, pos: "22% 50%" },
-  { src: "/careers-v2/strip-7.png", wide: true, pos: "50% 50%" },
-  { src: "/careers-v2/strip-8.png", wide: false, pos: "50% 50%" },
+  { src: "/careers-v2/strip-1.webp", wide: false, pos: "50% 50%" },
+  { src: "/careers-v2/strip-2.webp", wide: true, pos: "50% 50%" },
+  { src: "/careers-v2/strip-3.webp", wide: true, pos: "50% 50%" },
+  { src: "/careers-v2/strip-4.webp", wide: false, pos: "24% 12%" },
+  { src: "/careers-v2/strip-5.webp", wide: true, pos: "50% 50%" },
+  { src: "/careers-v2/strip-6.webp", wide: false, pos: "22% 50%" },
+  { src: "/careers-v2/strip-7.webp", wide: true, pos: "50% 50%" },
+  { src: "/careers-v2/strip-8.webp", wide: false, pos: "50% 50%" },
 ];
 
 /**

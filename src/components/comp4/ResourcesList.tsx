@@ -11,7 +11,7 @@ const articles = [
     href: "/client-resources/owners-representative-on-a-utility-project",
     description:
       "Understand the owner’s representative’s responsibilities, how the role differs from construction management and where it can supplement your internal team.",
-    image: "/comp1r/res-1.png",
+    image: "/comp1r/res-1.webp",
     h: 400,
   },
   {
@@ -27,7 +27,7 @@ const articles = [
     href: "/client-resources/keeping-construction-teams-aligned",
     description:
       "See how defined responsibilities, regular coordination and documented decisions help teams manage changing field conditions.",
-    image: "/comp1r/res-3.png",
+    image: "/comp1r/res-3.webp",
     h: 338,
   },
 ];

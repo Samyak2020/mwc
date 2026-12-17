@@ -24,7 +24,7 @@ const articles: Article[] = [
     title: "What Does an Owner’s Representative Actually Do on a Utility Project?",
     description:
       "Understand the owner’s representative’s responsibilities, how the role differs from construction management and where it can supplement your internal team.",
-    image: "/comp1r/res-1.png",
+    image: "/comp1r/res-1.webp",
     h: 400,
   },
   {
@@ -40,7 +40,7 @@ const articles: Article[] = [
     title: "How Project Leaders Keep Construction Teams Aligned",
     description:
       "See how defined responsibilities, regular coordination and documented decisions help teams manage changing field conditions.",
-    image: "/comp1r/res-3.png",
+    image: "/comp1r/res-3.webp",
     h: 338,
   },
 ];

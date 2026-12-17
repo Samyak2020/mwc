@@ -13,7 +13,7 @@ export function Texture({ opacity = 0.15, top = "-56.1%", height = "256.86%", cl
   return (
     <div aria-hidden className={`pointer-events-none absolute inset-0 overflow-hidden ${className}`} style={{ opacity }}>
       <div className="absolute left-0" style={{ top, height, width: "109.53%" }}>
-        <Image src="/figma/texture.png" alt="" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-fill" />
+        <Image src="/figma/texture.webp" alt="" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-fill" />
       </div>
     </div>
   );

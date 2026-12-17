@@ -21,7 +21,7 @@ type Industry = {
 const industries: Industry[] = [
   {
     name: "Power Producers",
-    image: "/comp4v3/ind-power.png",
+    image: "/comp4v3/ind-power.webp",
     description:
       "MWC provides owner’s representation, construction management and project controls for individual facilities and multi-site portfolios.",
     cta: "Keep Your Projects on Schedule",
@@ -29,7 +29,7 @@ const industries: Industry[] = [
   },
   {
     name: "Utilities",
-    image: "/comp4v3/ind-utilities.png",
+    image: "/comp4v3/ind-utilities.webp",
     description:
       "Within electric, natural gas and water utility capital delivery organizations, MWC provides project and program management, construction oversight and project controls.",
     cta: "Add Capacity to Your Capital Program",
@@ -37,7 +37,7 @@ const industries: Industry[] = [
   },
   {
     name: "Government",
-    image: "/comp4v3/ind-government.png",
+    image: "/comp4v3/ind-government.webp",
     description:
       "Federal, state and local projects are delivered by MWC, a certified service-disabled veteran-owned small business.",
     cta: "Contract With a Certified Veteran-Owned Firm",
@@ -45,7 +45,7 @@ const industries: Industry[] = [
   },
   {
     name: "Commercial, Industrial and General Contractors",
-    image: "/comp4v3/ind-commercial.png",
+    image: "/comp4v3/ind-commercial.webp",
     description:
       "Owner-side project oversight and project delivery personnel are available for commercial, industrial and on-site energy projects, with added support for contractor teams.",
     cta: "Build Without Disrupting Operations",
@@ -53,7 +53,7 @@ const industries: Industry[] = [
   },
   {
     name: "Oil and Gas",
-    image: "/comp4v3/ind-oil.png",
+    image: "/comp4v3/ind-oil.webp",
     description:
       "From upstream production sites to midstream pipelines and downstream refinery turnarounds, projects are managed with contractor safety oversight from mobilization to closeout.",
     cta: "Plan Your Next Turnaround",

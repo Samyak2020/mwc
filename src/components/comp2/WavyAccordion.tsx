@@ -64,7 +64,7 @@ export function WavyAccordion({ items }: { items: AccordionItem[] }) {
       return im;
     });
     const tex = new window.Image();
-    tex.src = optimised("/figma/texture.png");
+    tex.src = optimised("/figma/texture.webp");
     tex.onload = () => kick.current();
 
     let W = 0, H = 0, gap = 0, openW = 0, closedW = 0, dpr = 1;

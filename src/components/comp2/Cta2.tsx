@@ -13,7 +13,7 @@ export function Cta2() {
       className="relative mt-24 h-[420px] overflow-hidden text-bg lg:mt-u-120 lg:h-u-436"
     >
       <div aria-hidden className="absolute inset-0">
-        <Cropped src="/comp2/cta-photo.jpg" left="-2.58%" top="-128.63%" width="158.87%" height="349.85%" />
+        <Cropped src="/comp2/cta-photo.webp" left="-2.58%" top="-128.63%" width="158.87%" height="349.85%" />
         <div className="absolute inset-0 bg-black/25" />
         <Texture opacity={0.2} top="-15.11%" height="69.16%" />
         {/* 1021×445 bolt, x −105 */}

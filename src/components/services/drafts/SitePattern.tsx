@@ -72,7 +72,7 @@ function Letter() {
     >
       <div className="relative order-2 aspect-[4/5] overflow-hidden rounded-[4px] bg-[#e6e9ee] lg:order-none">
         <ImageReveal>
-          <Image src="/about-v2/andrew.png" alt="Andrew Schaaf, Owner and President of MWC" fill sizes="(min-width: 1024px) 34vw, 100vw" className="object-cover" />
+          <Image src="/about-v2/andrew.webp" alt="Andrew Schaaf, Owner and President of MWC" fill sizes="(min-width: 1024px) 34vw, 100vw" className="object-cover" />
         </ImageReveal>
       </div>
       <div className="flex flex-col">
