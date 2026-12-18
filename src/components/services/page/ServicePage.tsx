@@ -103,7 +103,8 @@ function Outcomes({ d }: { d: ServicePageData }) {
         <ul className="border-t border-fg/15">
           {d.outcomes.items.map(([lead, rest], i) => (
             <Rise as="li" key={lead} order={i} className="grid items-baseline gap-x-10 gap-y-2 border-b border-fg/15 py-6 sm:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:py-8">
-              <span className={`font-display leading-[1.06] font-semibold tracking-[-0.03em] text-balance text-navy ${lead.length < 15 ? "text-[44px] lg:fs-u-64" : "text-[30px] lg:fs-u-40"}`}>
+              {/* one size on every service page, whatever the line's length */}
+              <span className="font-display text-[32px] leading-[1.08] font-semibold tracking-[-0.025em] text-balance text-navy lg:fs-u-44">
                 {lead}{" "}
               </span>
               <span className="max-w-[38ch] text-lg leading-[1.45] text-pretty text-fg/70">{rest}</span>
