@@ -292,9 +292,10 @@ export function AboutFramework() {
 /* ------------------------------------------------------------ results */
 
 const results = [
-  { value: "250+", label: "Projects delivered" },
-  { value: "$4B+", label: "Capital managed" },
-  { value: "98%", label: "Delivered on schedule" },
+  { value: "650+", label: "Utility projects led" },
+  { value: "$500M+", label: "In power plant projects managed" },
+  { value: "325", label: "Solar installations coordinated" },
+  { value: "150+", label: "Electric vehicle chargers delivered" },
 ];
 
 export function AboutResults() {
@@ -323,8 +324,7 @@ export function AboutResults() {
           <Line className="block">Documented</Line>
           <Line className="block">Results</Line>
         </RevealHeading>
-        {/* placeholder figures until MWC confirms the real ones */}
-        <dl className="grid grid-cols-3 gap-4 sm:gap-6 lg:gap-u-32">
+        <dl className="grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-6 lg:gap-x-u-32 lg:gap-y-u-40">
           {results.map((m, i) => (
             <Rise key={m.label} order={i} className="border-t border-fg/15 pt-5">
               <dt className="sr-only">{m.label}</dt>
